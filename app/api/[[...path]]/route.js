@@ -418,24 +418,83 @@ export async function POST(request) {
           success: true,
           message: 'Product generated successfully with AI',
           product: generatedProduct
-        });\n      } catch (aiError) {\n        console.error('AI Generation Error:', aiError);\n        return NextResponse.json({ \n          success: false, \n          error: `AI generation failed: ${aiError.message}` \n        }, { status: 500 });\n      }\n    }
+        });
+      } catch (aiError) {
+        console.error('AI Generation Error:', aiError);
+        return NextResponse.json({ 
+          success: false, 
+          error: `AI generation failed: ${aiError.message}` 
+        }, { status: 500 });
+      }
+    }
 
     // POST /api/products/bulk - Bulk product upload (for ERP integration)
     if (path === 'products/bulk') {
       const { products } = body;
       
       if (!products || !Array.isArray(products) || products.length === 0) {
-        return NextResponse.json({ \n          success: false, \n          error: 'Invalid products array' \n        }, { status: 400 });\n      }\n      \n      // Add timestamps to all products\n      const productsWithTimestamps = products.map(p => ({\n        ...p,\n        createdAt: new Date()\n      }));\n      \n      const result = await db.collection('products').insertMany(productsWithTimestamps);\n      \n      return NextResponse.json({\n        success: true,\n        message: `${result.insertedCount} products uploaded successfully`,\n        insertedCount: result.insertedCount,\n        insertedIds: result.insertedIds\n      });\n    }
+        return NextResponse.json({ 
+          success: false, 
+          error: 'Invalid products array' 
+        }, { status: 400 });
+      }
+      
+      // Add timestamps to all products
+      const productsWithTimestamps = products.map(p => ({
+        ...p,
+        createdAt: new Date()
+      }));
+      
+      const result = await db.collection('products').insertMany(productsWithTimestamps);
+      
+      return NextResponse.json({
+        success: true,
+        message: `${result.insertedCount} products uploaded successfully`,
+        insertedCount: result.insertedCount,
+        insertedIds: result.insertedIds
+      });
+    }
 
     // POST /api/quotes - Submit RFQ
     if (path === 'quotes') {
-      const quote = {\n        ...body,\n        status: 'pending',\n        createdAt: new Date()\n      };\n      \n      const result = await db.collection('quotes').insertOne(quote);\n      \n      return NextResponse.json({\n        success: true,\n        message: 'Quote request submitted successfully',\n        quoteId: result.insertedId\n      });\n    }
+      const quote = {
+        ...body,
+        status: 'pending',
+        createdAt: new Date()
+      };
+      
+      const result = await db.collection('quotes').insertOne(quote);
+      
+      return NextResponse.json({
+        success: true,
+        message: 'Quote request submitted successfully',
+        quoteId: result.insertedId
+      });
+    }
 
     // POST /api/products - Add new product
     if (path === 'products') {
-      const product = {\n        ...body,\n        createdAt: new Date()\n      };\n      \n      const result = await db.collection('products').insertOne(product);\n      \n      return NextResponse.json({\n        success: true,\n        message: 'Product added successfully',\n        productId: result.insertedId\n      });\n    }
+      const product = {
+        ...body,
+        createdAt: new Date()
+      };
+      
+      const result = await db.collection('products').insertOne(product);
+      
+      return NextResponse.json({
+        success: true,
+        message: 'Product added successfully',
+        productId: result.insertedId
+      });
+    }
 
-    return NextResponse.json({ success: false, error: 'Route not found' }, { status: 404 });\n    \n  } catch (error) {\n    console.error('API Error:', error);\n    return NextResponse.json({ success: false, error: error.message }, { status: 500 });\n  }\n}
+    return NextResponse.json({ success: false, error: 'Route not found' }, { status: 404 });
+    
+  } catch (error) {
+    console.error('API Error:', error);
+    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+  }
+}
 
 export async function PUT(request) {
   try {
