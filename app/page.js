@@ -98,7 +98,7 @@ export default function App() {
     }
   };
 
-  const loadStats = async () => {
+  const loadStats = useCallback(async () => {
     try {
       const res = await fetch('/api/stats');
       const data = await res.json();
@@ -108,7 +108,7 @@ export default function App() {
     } catch (error) {
       console.error('Error loading stats:', error);
     }
-  };
+  }, []);
 
   const loadMaterials = async () => {
     try {
