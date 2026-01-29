@@ -110,7 +110,7 @@ export default function App() {
     }
   }, []);
 
-  const loadMaterials = async () => {
+  const loadMaterials = useCallback(async () => {
     try {
       const res = await fetch('/api/materials');
       const data = await res.json();
@@ -120,9 +120,9 @@ export default function App() {
     } catch (error) {
       console.error('Error loading materials:', error);
     }
-  };
+  }, []);
 
-  const loadCategories = async () => {
+  const loadCategories = useCallback(async () => {
     try {
       const res = await fetch('/api/categories');
       const data = await res.json();
@@ -132,7 +132,7 @@ export default function App() {
     } catch (error) {
       console.error('Error loading categories:', error);
     }
-  };
+  }, []);
 
   const loadMaterialProperties = async (material) => {
     if (!material) {
