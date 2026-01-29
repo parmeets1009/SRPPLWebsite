@@ -375,12 +375,12 @@ export default function App() {
               </div>
               <div>
                 <Label className="text-gray-400">Industry</Label>
-                <Select value={filters.industry} onValueChange={(value) => setFilters(prev => ({ ...prev, industry: value }))}>
+                <Select value={filters.industry || 'all'} onValueChange={(value) => setFilters(prev => ({ ...prev, industry: value === 'all' ? '' : value }))}>
                   <SelectTrigger className="bg-slate-800 border-slate-700 text-white">
                     <SelectValue placeholder="All Industries" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">All Industries</SelectItem>
+                    <SelectItem value="all">All Industries</SelectItem>
                     {filterOptions.industries.map((ind) => (
                       <SelectItem key={ind} value={ind}>{ind}</SelectItem>
                     ))}
@@ -389,12 +389,12 @@ export default function App() {
               </div>
               <div>
                 <Label className="text-gray-400">Category</Label>
-                <Select value={filters.category} onValueChange={(value) => setFilters(prev => ({ ...prev, category: value }))}>
+                <Select value={filters.category || 'all'} onValueChange={(value) => setFilters(prev => ({ ...prev, category: value === 'all' ? '' : value }))}>
                   <SelectTrigger className="bg-slate-800 border-slate-700 text-white">
                     <SelectValue placeholder="All Categories" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">All Categories</SelectItem>
+                    <SelectItem value="all">All Categories</SelectItem>
                     {filterOptions.categories.map((cat) => (
                       <SelectItem key={cat} value={cat}>{cat}</SelectItem>
                     ))}
@@ -403,12 +403,12 @@ export default function App() {
               </div>
               <div>
                 <Label className="text-gray-400">Material</Label>
-                <Select value={filters.material} onValueChange={(value) => setFilters(prev => ({ ...prev, material: value }))}>
+                <Select value={filters.material || 'all'} onValueChange={(value) => setFilters(prev => ({ ...prev, material: value === 'all' ? '' : value }))}>
                   <SelectTrigger className="bg-slate-800 border-slate-700 text-white">
                     <SelectValue placeholder="All Materials" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">All Materials</SelectItem>
+                    <SelectItem value="all">All Materials</SelectItem>
                     {filterOptions.materials.map((mat) => (
                       <SelectItem key={mat} value={mat}>{mat}</SelectItem>
                     ))}
