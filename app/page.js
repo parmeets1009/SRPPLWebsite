@@ -1223,11 +1223,7 @@ export default function App() {
                             <Label className="text-gray-300 font-semibold">Material Compound *</Label>
                             <Select 
                               value={aiFormData.material} 
-                              onValueChange={(value) => {
-                                setAiFormData(prev => ({ ...prev, material: value }));
-                                loadMaterialProperties(value);
-                                if (!availableMaterials.length) loadMaterials();
-                              }}
+                              onValueChange={handleMaterialChange}
                             >
                               <SelectTrigger className="bg-slate-800 border-slate-700 text-white mt-2">
                                 <SelectValue placeholder="Select material" />
