@@ -227,7 +227,7 @@ export default function App() {
     }
   }, []);
 
-  const applyFilters = () => {
+  const applyFilters = useCallback(() => {
     let filtered = [...products];
 
     if (filters.industry) {
@@ -249,7 +249,7 @@ export default function App() {
     }
 
     setFilteredProducts(filtered);
-  };
+  }, [products, filters]);
 
   const handleRFQSubmit = async (e) => {
     e.preventDefault();
