@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef, memo } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -12,6 +12,152 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Textarea } from '@/components/ui/textarea';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Search, Filter, Settings, Package, ShoppingCart, CheckCircle2, Award, Globe, TrendingUp, FileText, Phone, Mail, MapPin, ChevronRight, Star, Zap, Shield, Clock } from 'lucide-react';
+
+// Memoized AI Wizard Step 1 Component
+const AIWizardStep1 = memo(({ 
+  aiFormData, 
+  onFormChange, 
+  onMaterialChange, 
+  materialProperties,
+  onNextStep 
+}) => {
+  return (
+    <div className="space-y-6">
+      <div>
+        <h3 className="text-xl font-semibold text-white mb-4">Step 1: Basic Product Information</h3>
+        <p className="text-gray-400 mb-6">
+          Enter basic details and AI will generate complete technical specifications
+        </p>
+      </div>
+
+      <div className="space-y-4">
+        <div>
+          <Label className="text-gray-300 font-semibold">Product Name *</Label>
+          <Input
+            value={aiFormData.productName}
+            onChange={(e) => onFormChange('productName', e.target.value)}
+            className="bg-slate-800 border-slate-700 text-white mt-2"
+            placeholder="e.g., High Pressure Packer Element, Heavy Duty O-Ring Set"
+          />
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-4">
+          <div>
+            <Label className="text-gray-300 font-semibold">Material Compound *</Label>
+            <Select 
+              value={aiFormData.material} 
+              onValueChange={onMaterialChange}
+            >
+              <SelectTrigger className="bg-slate-800 border-slate-700 text-white mt-2">
+                <SelectValue placeholder="Select material" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="HNBR">HNBR - High Temp/Pressure</SelectItem>
+                <SelectItem value="NBR">NBR - General Purpose</SelectItem>
+                <SelectItem value="FKM">FKM (Viton) - Chemical Resistant</SelectItem>
+                <SelectItem value="EPDM">EPDM - Water/Steam</SelectItem>
+                <SelectItem value="FFKM">FFKM (Kalrez) - Universal Chemical</SelectItem>
+                <SelectItem value="Silicone">Silicone - Medical/Food Grade</SelectItem>
+                <SelectItem value="Neoprene">Neoprene - Weather Resistant</SelectItem>
+                <SelectItem value="AFLAS">AFLAS - Sour Gas Service</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div>
+            <Label className="text-gray-300 font-semibold">Product Category *</Label>
+            <Select 
+              value={aiFormData.category} 
+              onValueChange={(value) => onFormChange('category', value)}
+            >
+              <SelectTrigger className="bg-slate-800 border-slate-700 text-white mt-2">
+                <SelectValue placeholder="Select category" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="Packer Elements">Packer Elements</SelectItem>
+                <SelectItem value="O-Rings">O-Rings</SelectItem>
+                <SelectItem value="Gaskets">Gaskets</SelectItem>
+                <SelectItem value="Swab Cups">Swab Cups</SelectItem>
+                <SelectItem value="Cementing Plugs">Cementing Plugs</SelectItem>
+                <SelectItem value="Diaphragms">Diaphragms</SelectItem>
+                <SelectItem value="Wiper Rings">Wiper Rings</SelectItem>
+                <SelectItem value="Gas Lift Valves">Gas Lift Valves</SelectItem>
+                <SelectItem value="Specialized Components">Specialized Components</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+
+        <div>
+          <Label className="text-gray-300 font-semibold">Primary Industry</Label>
+          <Select 
+            value={aiFormData.industry} 
+            onValueChange={(value) => onFormChange('industry', value)}
+          >
+            <SelectTrigger className="bg-slate-800 border-slate-700 text-white mt-2">
+              <SelectValue placeholder="Select industry (optional)" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="Oil & Gas">Oil & Gas</SelectItem>
+              <SelectItem value="Automotive">Automotive</SelectItem>
+              <SelectItem value="Petrochemical">Petrochemical</SelectItem>
+              <SelectItem value="Cementing">Cementing</SelectItem>
+              <SelectItem value="Heavy Manufacturing">Heavy Manufacturing</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div>
+          <Label className="text-gray-300 font-semibold">Additional Notes (Optional)</Label>
+          <Textarea
+            value={aiFormData.customNotes}
+            onChange={(e) => onFormChange('customNotes', e.target.value)}
+            className="bg-slate-800 border-slate-700 text-white mt-2 min-h-24"
+            placeholder="Any specific requirements, special features, target applications..."
+          />
+        </div>
+      </div>
+
+      {materialProperties && (
+        <Card className="bg-slate-800 border-slate-700 mt-6">
+          <CardHeader>
+            <CardTitle className="text-white text-sm">Material Properties Preview</CardTitle>
+          </CardHeader>
+          <CardContent className="grid md:grid-cols-3 gap-4 text-sm">
+            <div>
+              <div className="text-gray-400">Temperature Range</div>
+              <div className="text-white font-medium">
+                {materialProperties.tempRange.min}°C to {materialProperties.tempRange.max}°C
+              </div>
+            </div>
+            <div>
+              <div className="text-gray-400">Pressure Rating</div>
+              <div className="text-white font-medium">
+                Up to {materialProperties.pressureRating.typical} psi
+              </div>
+            </div>
+            <div>
+              <div className="text-gray-400">Hardness</div>
+              <div className="text-white font-medium">
+                {materialProperties.hardnessRange.typical} Shore A
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      <div className="flex gap-4 mt-8">
+        <Button 
+          className="flex-1 bg-blue-600 hover:bg-blue-700"
+          onClick={onNextStep}
+          disabled={!aiFormData.productName || !aiFormData.material || !aiFormData.category}
+        >
+          Continue to AI Generation
+        </Button>
+      </div>
+    </div>
+  );
+});
 
 export default function App() {
   const [currentView, setCurrentView] = useState('home');
