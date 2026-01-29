@@ -1171,17 +1171,10 @@ export default function App() {
             </TabsContent>
 
             <TabsContent value="ai-wizard">
-              <Card className="bg-slate-900 border-slate-800">
-                <CardHeader>
-                  <CardTitle className="text-white flex items-center gap-2">
-                    <Zap className="w-6 h-6 text-blue-400" />
-                    AI-Powered Product Creation Wizard
-                  </CardTitle>
-                  <CardDescription className="text-gray-400">
-                    Create professional product listings in minutes with AI assistance
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
+              <AIProductWizard onProductSaved={() => {
+                loadProducts();
+                loadStats();
+              }} />
                   {/* Progress Steps */}
                   <div className="flex items-center justify-between mb-8">
                     {[1, 2, 3].map((step) => (
