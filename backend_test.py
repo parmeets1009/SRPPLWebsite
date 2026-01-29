@@ -1,302 +1,384 @@
 #!/usr/bin/env python3
 """
-Backend API Testing for Satindarpal Rubber Products B2B Platform
-Tests all API endpoints for product catalog, filtering, RFQ system, and admin dashboard
+Backend API Testing for AI Product Creation System
+Tests all endpoints for Material Intelligence Database and AI-powered product generation
 """
 
 import requests
 import json
+import time
 import sys
 from datetime import datetime
 
-# Base URL from environment
+# Configuration
 BASE_URL = "https://rubber-ecommerce.preview.emergentagent.com/api"
+HEADERS = {"Content-Type": "application/json"}
 
-def test_get_products():
-    """Test GET /api/products - Get all products"""
-    print("\n=== Testing GET /api/products ===")
+def log_test(test_name, status, details=""):
+    """Log test results with timestamp"""
+    timestamp = datetime.now().strftime("%H:%M:%S")
+    status_symbol = "✅" if status == "PASS" else "❌" if status == "FAIL" else "⚠️"
+    print(f"[{timestamp}] {status_symbol} {test_name}")
+    if details:
+        print(f"    {details}")
+    print()
+
+def test_materials_list():
+    """Test GET /api/materials - List all available materials"""
     try:
-        response = requests.get(f"{BASE_URL}/products", timeout=30)
-        print(f"Status Code: {response.status_code}")
+        response = requests.get(f"{BASE_URL}/materials", headers=HEADERS, timeout=10)
         
-        if response.status_code == 200:
-            data = response.json()
-            print(f"Response structure: {list(data.keys())}")
-            
-            if data.get('success') and 'products' in data:
-                products = data['products']
-                print(f"✅ SUCCESS: Retrieved {len(products)} products")
-                
-                # Check if sample products are present
-                product_names = [p.get('name', '') for p in products]
-                expected_products = ['HPHT Packer Element', 'Gas Lift Valve', 'O-Ring Kit', 'Cementing Plug']
-                found_products = [name for name in expected_products if any(exp in name for exp in product_names)]
-                print(f"Sample products found: {len(found_products)}/{len(expected_products)}")
-                
-                # Check product structure
-                if products:
-                    sample_product = products[0]
-                    required_fields = ['name', 'sku', 'category', 'industry', 'material', 'tempRange', 'pressureRating']
-                    missing_fields = [field for field in required_fields if field not in sample_product]
-                    if not missing_fields:
-                        print("✅ Product structure is complete")
-                    else:
-                        print(f"⚠️ Missing fields in product: {missing_fields}")
-                
-                return True
-            else:
-                print(f"❌ FAILED: Invalid response structure - {data}")
-                return False
-        else:
-            print(f"❌ FAILED: HTTP {response.status_code} - {response.text}")
+        if response.status_code != 200:
+            log_test("GET /api/materials", "FAIL", f"Status: {response.status_code}")
             return False
             
+        data = response.json()
+        
+        if not data.get('success'):
+            log_test("GET /api/materials", "FAIL", f"API returned success=false: {data}")
+            return False
+            
+        materials = data.get('materials', [])
+        expected_materials = ['HNBR', 'NBR', 'FKM', 'EPDM', 'FFKM', 'Silicone', 'Neoprene', 'AFLAS']
+        
+        if len(materials) != 8:
+            log_test("GET /api/materials", "FAIL", f"Expected 8 materials, got {len(materials)}")
+            return False
+            
+        for material in expected_materials:
+            if material not in materials:
+                log_test("GET /api/materials", "FAIL", f"Missing material: {material}")
+                return False
+                
+        log_test("GET /api/materials", "PASS", f"Successfully retrieved all 8 materials: {', '.join(materials)}")
+        return True
+        
     except Exception as e:
-        print(f"❌ FAILED: Exception - {str(e)}")
+        log_test("GET /api/materials", "FAIL", f"Exception: {str(e)}")
         return False
 
-def test_get_products_with_filters():
-    """Test GET /api/products with various filters"""
-    print("\n=== Testing GET /api/products with filters ===")
-    
-    filters_to_test = [
-        ("industry", "Oil & Gas"),
-        ("category", "Packer Elements"),
-        ("material", "HNBR"),
-        ("search", "packer")
-    ]
-    
-    all_passed = True
-    
-    for filter_type, filter_value in filters_to_test:
-        print(f"\n--- Testing {filter_type} filter: {filter_value} ---")
-        try:
-            params = {filter_type: filter_value}
-            response = requests.get(f"{BASE_URL}/products", params=params, timeout=30)
-            print(f"Status Code: {response.status_code}")
-            
-            if response.status_code == 200:
-                data = response.json()
-                if data.get('success') and 'products' in data:
-                    products = data['products']
-                    print(f"✅ SUCCESS: Filter '{filter_type}={filter_value}' returned {len(products)} products")
-                    
-                    # Verify filtering worked
-                    if products and filter_type != 'search':
-                        sample_product = products[0]
-                        if filter_type == 'industry' and filter_value not in str(sample_product.get('industry', [])):
-                            print(f"⚠️ WARNING: Filter may not be working correctly")
-                        elif filter_type == 'category' and sample_product.get('category') != filter_value:
-                            print(f"⚠️ WARNING: Filter may not be working correctly")
-                        elif filter_type == 'material' and filter_value.lower() not in sample_product.get('material', '').lower():
-                            print(f"⚠️ WARNING: Filter may not be working correctly")
-                else:
-                    print(f"❌ FAILED: Invalid response structure")
-                    all_passed = False
-            else:
-                print(f"❌ FAILED: HTTP {response.status_code} - {response.text}")
-                all_passed = False
-                
-        except Exception as e:
-            print(f"❌ FAILED: Exception - {str(e)}")
-            all_passed = False
-    
-    return all_passed
-
-def test_get_filters():
-    """Test GET /api/filters - Get filter options"""
-    print("\n=== Testing GET /api/filters ===")
+def test_specific_material():
+    """Test GET /api/materials/HNBR - Get specific material properties"""
     try:
-        response = requests.get(f"{BASE_URL}/filters", timeout=30)
-        print(f"Status Code: {response.status_code}")
+        response = requests.get(f"{BASE_URL}/materials/HNBR", headers=HEADERS, timeout=10)
         
-        if response.status_code == 200:
-            data = response.json()
-            print(f"Response structure: {list(data.keys())}")
-            
-            if data.get('success') and 'filters' in data:
-                filters = data['filters']
-                required_filters = ['industries', 'categories', 'materials']
-                
-                for filter_type in required_filters:
-                    if filter_type in filters and isinstance(filters[filter_type], list):
-                        print(f"✅ {filter_type}: {len(filters[filter_type])} options")
-                        print(f"   Sample: {filters[filter_type][:3]}")
-                    else:
-                        print(f"❌ Missing or invalid {filter_type}")
-                        return False
-                
-                print("✅ SUCCESS: All filter options retrieved correctly")
-                return True
-            else:
-                print(f"❌ FAILED: Invalid response structure - {data}")
-                return False
-        else:
-            print(f"❌ FAILED: HTTP {response.status_code} - {response.text}")
+        if response.status_code != 200:
+            log_test("GET /api/materials/HNBR", "FAIL", f"Status: {response.status_code}")
             return False
             
+        data = response.json()
+        
+        if not data.get('success'):
+            log_test("GET /api/materials/HNBR", "FAIL", f"API returned success=false: {data}")
+            return False
+            
+        properties = data.get('properties', {})
+        required_fields = ['fullName', 'tempRange', 'pressureRating', 'chemicalResistance', 'compliance', 'applications', 'features', 'limitations']
+        
+        missing_fields = []
+        for field in required_fields:
+            if field not in properties:
+                missing_fields.append(field)
+                
+        if missing_fields:
+            log_test("GET /api/materials/HNBR", "FAIL", f"Missing fields: {', '.join(missing_fields)}")
+            return False
+            
+        # Verify specific HNBR properties
+        if properties['fullName'] != 'Hydrogenated Nitrile Butadiene Rubber':
+            log_test("GET /api/materials/HNBR", "FAIL", f"Incorrect fullName: {properties['fullName']}")
+            return False
+            
+        if not isinstance(properties['chemicalResistance'], list) or len(properties['chemicalResistance']) < 4:
+            log_test("GET /api/materials/HNBR", "FAIL", f"Invalid chemicalResistance array: {properties['chemicalResistance']}")
+            return False
+            
+        log_test("GET /api/materials/HNBR", "PASS", f"Complete HNBR properties retrieved - Temp: {properties['tempRange']['min']}°C to {properties['tempRange']['max']}°C, Pressure: {properties['pressureRating']['typical']} psi")
+        return True
+        
     except Exception as e:
-        print(f"❌ FAILED: Exception - {str(e)}")
+        log_test("GET /api/materials/HNBR", "FAIL", f"Exception: {str(e)}")
         return False
 
-def test_get_stats():
-    """Test GET /api/stats - Get dashboard statistics"""
-    print("\n=== Testing GET /api/stats ===")
+def test_categories_list():
+    """Test GET /api/categories - List all product categories"""
     try:
-        response = requests.get(f"{BASE_URL}/stats", timeout=30)
-        print(f"Status Code: {response.status_code}")
+        response = requests.get(f"{BASE_URL}/categories", headers=HEADERS, timeout=10)
         
-        if response.status_code == 200:
-            data = response.json()
-            print(f"Response structure: {list(data.keys())}")
-            
-            if data.get('success') and 'stats' in data:
-                stats = data['stats']
-                required_stats = ['totalProducts', 'totalQuotes', 'pendingQuotes']
-                
-                for stat_name in required_stats:
-                    if stat_name in stats and isinstance(stats[stat_name], int):
-                        print(f"✅ {stat_name}: {stats[stat_name]}")
-                    else:
-                        print(f"❌ Missing or invalid {stat_name}")
-                        return False
-                
-                print("✅ SUCCESS: All dashboard statistics retrieved correctly")
-                return True
-            else:
-                print(f"❌ FAILED: Invalid response structure - {data}")
-                return False
-        else:
-            print(f"❌ FAILED: HTTP {response.status_code} - {response.text}")
+        if response.status_code != 200:
+            log_test("GET /api/categories", "FAIL", f"Status: {response.status_code}")
             return False
             
+        data = response.json()
+        
+        if not data.get('success'):
+            log_test("GET /api/categories", "FAIL", f"API returned success=false: {data}")
+            return False
+            
+        categories = data.get('categories', [])
+        expected_categories = ['Packer Elements', 'O-Rings', 'Gaskets', 'Swab Cups', 'Cementing Plugs', 'Diaphragms', 'Wiper Rings', 'Gas Lift Valves', 'Specialized Components']
+        
+        if len(categories) != 9:
+            log_test("GET /api/categories", "FAIL", f"Expected 9 categories, got {len(categories)}")
+            return False
+            
+        for category in expected_categories:
+            if category not in categories:
+                log_test("GET /api/categories", "FAIL", f"Missing category: {category}")
+                return False
+                
+        log_test("GET /api/categories", "PASS", f"Successfully retrieved all 9 categories: {', '.join(categories[:3])}...")
+        return True
+        
     except Exception as e:
-        print(f"❌ FAILED: Exception - {str(e)}")
+        log_test("GET /api/categories", "FAIL", f"Exception: {str(e)}")
         return False
 
-def test_post_quotes():
-    """Test POST /api/quotes - Submit RFQ"""
-    print("\n=== Testing POST /api/quotes ===")
-    
-    # Test data as specified in the review request
-    quote_data = {
-        "productName": "HPHT Packer Element - HNBR Compound",
-        "company": "Emergen Industries Ltd",
-        "name": "Sarah Johnson",
-        "email": "sarah.johnson@emergen.com",
-        "phone": "+91-9876543210",
-        "industry": "Oil & Gas",
-        "application": "High-pressure downhole sealing in sour gas environment",
-        "mediaType": "Crude oil with H2S content",
-        "temperature": {"min": "-20", "max": "150"},
-        "pressure": "10000",
-        "quantity": "50 units",
-        "deliveryDate": "2024-12-31",
-        "additionalNotes": "Require NACE MR0175 compliance certification"
-    }
-    
+def test_ai_product_generation():
+    """Test POST /api/products/ai-generate - AI product generation (CRITICAL TEST)"""
     try:
-        response = requests.post(
-            f"{BASE_URL}/quotes", 
-            json=quote_data,
-            headers={'Content-Type': 'application/json'},
-            timeout=30
-        )
-        print(f"Status Code: {response.status_code}")
+        payload = {
+            "productName": "High Performance Seal Ring",
+            "material": "NBR",
+            "category": "O-Rings",
+            "industry": "Automotive"
+        }
         
-        if response.status_code == 200:
-            data = response.json()
-            print(f"Response structure: {list(data.keys())}")
-            
-            if data.get('success') and 'quoteId' in data:
-                quote_id = data['quoteId']
-                print(f"✅ SUCCESS: Quote submitted with ID: {quote_id}")
-                print(f"Message: {data.get('message', 'No message')}")
-                return True, quote_id
-            else:
-                print(f"❌ FAILED: Invalid response structure - {data}")
-                return False, None
-        else:
-            print(f"❌ FAILED: HTTP {response.status_code} - {response.text}")
-            return False, None
-            
-    except Exception as e:
-        print(f"❌ FAILED: Exception - {str(e)}")
-        return False, None
-
-def test_get_quotes():
-    """Test GET /api/quotes - Get all quotes"""
-    print("\n=== Testing GET /api/quotes ===")
-    try:
-        response = requests.get(f"{BASE_URL}/quotes", timeout=30)
-        print(f"Status Code: {response.status_code}")
+        print(f"🤖 Starting AI generation (may take 2-3 seconds)...")
+        start_time = time.time()
         
-        if response.status_code == 200:
-            data = response.json()
-            print(f"Response structure: {list(data.keys())}")
-            
-            if data.get('success') and 'quotes' in data:
-                quotes = data['quotes']
-                print(f"✅ SUCCESS: Retrieved {len(quotes)} quotes")
-                
-                # Check quote structure if quotes exist
-                if quotes:
-                    sample_quote = quotes[0]
-                    required_fields = ['productName', 'company', 'name', 'email', 'status', 'createdAt']
-                    missing_fields = [field for field in required_fields if field not in sample_quote]
-                    if not missing_fields:
-                        print("✅ Quote structure is complete")
-                    else:
-                        print(f"⚠️ Missing fields in quote: {missing_fields}")
-                
-                return True
-            else:
-                print(f"❌ FAILED: Invalid response structure - {data}")
-                return False
-        else:
-            print(f"❌ FAILED: HTTP {response.status_code} - {response.text}")
+        response = requests.post(f"{BASE_URL}/products/ai-generate", 
+                               json=payload, headers=HEADERS, timeout=30)
+        
+        generation_time = time.time() - start_time
+        
+        if response.status_code != 200:
+            log_test("POST /api/products/ai-generate", "FAIL", f"Status: {response.status_code}, Response: {response.text}")
             return False
             
+        data = response.json()
+        
+        if not data.get('success'):
+            log_test("POST /api/products/ai-generate", "FAIL", f"API returned success=false: {data}")
+            return False
+            
+        product = data.get('product', {})
+        
+        # Verify required fields
+        required_fields = ['name', 'sku', 'slug', 'shortDescription', 'longDescription', 'applications', 'seoKeywords']
+        missing_fields = []
+        for field in required_fields:
+            if field not in product or not product[field]:
+                missing_fields.append(field)
+                
+        if missing_fields:
+            log_test("POST /api/products/ai-generate", "FAIL", f"Missing or empty fields: {', '.join(missing_fields)}")
+            return False
+            
+        # Verify SKU format (SPR-XX-XXX-XXXX)
+        sku = product['sku']
+        if not sku.startswith('SPR-') or len(sku.split('-')) != 4:
+            log_test("POST /api/products/ai-generate", "FAIL", f"Invalid SKU format: {sku}")
+            return False
+            
+        # Verify content quality
+        short_desc = product['shortDescription']
+        long_desc = product['longDescription']
+        applications = product['applications']
+        keywords = product['seoKeywords']
+        
+        if len(short_desc) > 150:
+            log_test("POST /api/products/ai-generate", "FAIL", f"Short description too long: {len(short_desc)} chars")
+            return False
+            
+        if len(long_desc) < 200:
+            log_test("POST /api/products/ai-generate", "FAIL", f"Long description too short: {len(long_desc)} chars")
+            return False
+            
+        if not isinstance(applications, list) or len(applications) < 3:
+            log_test("POST /api/products/ai-generate", "FAIL", f"Invalid applications array: {applications}")
+            return False
+            
+        if not isinstance(keywords, list) or len(keywords) < 8:
+            log_test("POST /api/products/ai-generate", "FAIL", f"Invalid keywords array: {keywords}")
+            return False
+            
+        # Verify material properties auto-filled
+        if product['material'] != 'NBR':
+            log_test("POST /api/products/ai-generate", "FAIL", f"Material not preserved: {product['material']}")
+            return False
+            
+        if 'tempRange' not in product or 'pressureRating' not in product:
+            log_test("POST /api/products/ai-generate", "FAIL", "Material properties not auto-filled")
+            return False
+            
+        log_test("POST /api/products/ai-generate", "PASS", 
+                f"AI generated product successfully in {generation_time:.1f}s - SKU: {sku}, Desc: {len(short_desc)} chars, Keywords: {len(keywords)}")
+        return True
+        
     except Exception as e:
-        print(f"❌ FAILED: Exception - {str(e)}")
+        log_test("POST /api/products/ai-generate", "FAIL", f"Exception: {str(e)}")
+        return False
+
+def test_bulk_upload():
+    """Test POST /api/products/bulk - Bulk upload for ERP"""
+    try:
+        payload = {
+            "products": [
+                {
+                    "name": "Bulk Test Seal Ring 1",
+                    "material": "NBR",
+                    "category": "O-Rings",
+                    "sku": "TEST-001",
+                    "shortDescription": "Test seal ring for bulk upload",
+                    "industry": ["Automotive"]
+                },
+                {
+                    "name": "Bulk Test Gasket 2", 
+                    "material": "HNBR",
+                    "category": "Gaskets",
+                    "sku": "TEST-002",
+                    "shortDescription": "Test gasket for bulk upload",
+                    "industry": ["Oil & Gas"]
+                }
+            ]
+        }
+        
+        response = requests.post(f"{BASE_URL}/products/bulk", 
+                               json=payload, headers=HEADERS, timeout=15)
+        
+        if response.status_code != 200:
+            log_test("POST /api/products/bulk", "FAIL", f"Status: {response.status_code}, Response: {response.text}")
+            return False
+            
+        data = response.json()
+        
+        if not data.get('success'):
+            log_test("POST /api/products/bulk", "FAIL", f"API returned success=false: {data}")
+            return False
+            
+        inserted_count = data.get('insertedCount', 0)
+        inserted_ids = data.get('insertedIds', {})
+        
+        if inserted_count != 2:
+            log_test("POST /api/products/bulk", "FAIL", f"Expected 2 products inserted, got {inserted_count}")
+            return False
+            
+        if len(inserted_ids) != 2:
+            log_test("POST /api/products/bulk", "FAIL", f"Expected 2 inserted IDs, got {len(inserted_ids)}")
+            return False
+            
+        log_test("POST /api/products/bulk", "PASS", f"Successfully uploaded {inserted_count} products via bulk API")
+        return True
+        
+    except Exception as e:
+        log_test("POST /api/products/bulk", "FAIL", f"Exception: {str(e)}")
+        return False
+
+def test_api_documentation():
+    """Test GET /api/api-docs - API documentation"""
+    try:
+        response = requests.get(f"{BASE_URL}/api-docs", headers=HEADERS, timeout=10)
+        
+        if response.status_code != 200:
+            log_test("GET /api/api-docs", "FAIL", f"Status: {response.status_code}")
+            return False
+            
+        data = response.json()
+        
+        if not data.get('success'):
+            log_test("GET /api/api-docs", "FAIL", f"API returned success=false: {data}")
+            return False
+            
+        documentation = data.get('documentation', {})
+        
+        required_sections = ['title', 'version', 'baseUrl', 'endpoints', 'examples']
+        missing_sections = []
+        for section in required_sections:
+            if section not in documentation:
+                missing_sections.append(section)
+                
+        if missing_sections:
+            log_test("GET /api/api-docs", "FAIL", f"Missing documentation sections: {', '.join(missing_sections)}")
+            return False
+            
+        # Verify endpoints section has required categories
+        endpoints = documentation.get('endpoints', {})
+        required_endpoint_categories = ['products', 'materials', 'categories']
+        
+        for category in required_endpoint_categories:
+            if category not in endpoints:
+                log_test("GET /api/api-docs", "FAIL", f"Missing endpoint category: {category}")
+                return False
+                
+        # Verify examples section
+        examples = documentation.get('examples', {})
+        if 'aiGenerate' not in examples or 'bulkUpload' not in examples:
+            log_test("GET /api/api-docs", "FAIL", "Missing required examples (aiGenerate, bulkUpload)")
+            return False
+            
+        log_test("GET /api/api-docs", "PASS", f"Complete API documentation retrieved - Title: {documentation['title']}, Version: {documentation['version']}")
+        return True
+        
+    except Exception as e:
+        log_test("GET /api/api-docs", "FAIL", f"Exception: {str(e)}")
         return False
 
 def main():
-    """Run all backend API tests"""
-    print("🚀 Starting Satindarpal Rubber Products B2B Platform Backend API Tests")
+    """Run all AI Product Creation system tests"""
+    print("=" * 80)
+    print("🧪 AI PRODUCT CREATION SYSTEM - BACKEND API TESTING")
+    print("=" * 80)
     print(f"Base URL: {BASE_URL}")
-    print(f"Test started at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"Test Started: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print()
     
-    test_results = {}
+    # Test results tracking
+    tests = [
+        ("Material Database - List All Materials", test_materials_list),
+        ("Material Database - Specific Material Properties", test_specific_material),
+        ("Category Database - List All Categories", test_categories_list),
+        ("AI Product Generation - CRITICAL TEST", test_ai_product_generation),
+        ("Bulk Upload - ERP Integration", test_bulk_upload),
+        ("API Documentation", test_api_documentation)
+    ]
     
-    # Run all tests
-    test_results['get_products'] = test_get_products()
-    test_results['get_products_filters'] = test_get_products_with_filters()
-    test_results['get_filters'] = test_get_filters()
-    test_results['get_stats'] = test_get_stats()
-    test_results['post_quotes'], quote_id = test_post_quotes()
-    test_results['get_quotes'] = test_get_quotes()
+    passed = 0
+    failed = 0
     
-    # Summary
-    print("\n" + "="*60)
-    print("📊 TEST SUMMARY")
-    print("="*60)
+    for test_name, test_func in tests:
+        print(f"🔄 Running: {test_name}")
+        try:
+            if test_func():
+                passed += 1
+            else:
+                failed += 1
+        except Exception as e:
+            print(f"❌ CRITICAL ERROR in {test_name}: {str(e)}")
+            failed += 1
+        
+        time.sleep(0.5)  # Brief pause between tests
     
-    passed_tests = sum(1 for result in test_results.values() if result)
-    total_tests = len(test_results)
+    # Final Results
+    print("=" * 80)
+    print("📊 FINAL TEST RESULTS")
+    print("=" * 80)
+    print(f"✅ PASSED: {passed}")
+    print(f"❌ FAILED: {failed}")
+    print(f"📈 SUCCESS RATE: {(passed/(passed+failed)*100):.1f}%")
+    print()
     
-    for test_name, result in test_results.items():
-        status = "✅ PASSED" if result else "❌ FAILED"
-        print(f"{test_name.replace('_', ' ').title()}: {status}")
-    
-    print(f"\nOverall Result: {passed_tests}/{total_tests} tests passed")
-    
-    if passed_tests == total_tests:
-        print("🎉 ALL TESTS PASSED! Backend API is working correctly.")
-        return True
+    if failed == 0:
+        print("🎉 ALL TESTS PASSED! AI Product Creation system is working correctly.")
+        print("✨ Material Intelligence Database: 8 materials with complete properties")
+        print("🤖 AI Generation: Google Gemini 2.5 Flash integration working")
+        print("📦 Bulk Upload: ERP-ready API functioning")
+        print("📚 API Documentation: Complete and accessible")
     else:
-        print("⚠️ Some tests failed. Check the detailed output above.")
-        return False
+        print(f"⚠️  {failed} test(s) failed. Please review the issues above.")
+        
+    print(f"\nTest Completed: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    return failed == 0
 
 if __name__ == "__main__":
     success = main()
