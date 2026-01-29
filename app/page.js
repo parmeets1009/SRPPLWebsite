@@ -65,7 +65,7 @@ export default function App() {
     loadProducts();
     loadFilters();
     loadStats();
-  }, [loadProducts, loadFilters, loadStats]);
+  }, []);
 
   useEffect(() => {
     applyFilters();
