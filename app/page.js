@@ -134,7 +134,7 @@ export default function App() {
     }
   }, []);
 
-  const loadMaterialProperties = async (material) => {
+  const loadMaterialProperties = useCallback(async (material) => {
     if (!material) {
       setMaterialProperties(null);
       return;
@@ -148,7 +148,7 @@ export default function App() {
     } catch (error) {
       console.error('Error loading material properties:', error);
     }
-  };
+  }, []);
 
   const generateProductWithAI = async () => {
     if (!aiFormData.productName || !aiFormData.material || !aiFormData.category) {
