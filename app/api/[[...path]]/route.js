@@ -314,7 +314,56 @@ export async function GET(request) {
             'POST /products/ai-generate': 'Generate product using AI (requires: productName, material, category, industry)',
             'POST /products/bulk': 'Bulk upload products (array of product objects)',
             'PUT /products/:id': 'Update product',
-            'DELETE /products/:id': 'Delete product'\n          },\n          quotes: {\n            'GET /quotes': 'List all quote requests',\n            'POST /quotes': 'Submit new quote request',\n            'PUT /quotes/:id': 'Update quote status'\n          },\n          materials: {\n            'GET /materials': 'List all available materials',\n            'GET /materials/:material': 'Get material properties and specifications'\n          },\n          categories: {\n            'GET /categories': 'List all product categories'\n          },\n          filters: {\n            'GET /filters': 'Get available filter options'\n          },\n          stats: {\n            'GET /stats': 'Get dashboard statistics'\n          }\n        },\n        examples: {\n          aiGenerate: {\n            endpoint: 'POST /api/products/ai-generate',\n            payload: {\n              productName: 'High Pressure Seal Ring',\n              material: 'HNBR',\n              category: 'O-Rings',\n              industry: 'Oil & Gas',\n              customNotes: 'For extreme sour gas conditions'\n            }\n          },\n          bulkUpload: {\n            endpoint: 'POST /api/products/bulk',\n            payload: {\n              products: [\n                {\n                  name: 'Product 1',\n                  sku: 'SPR-001',\n                  material: 'NBR',\n                  category: 'O-Rings'\n                }\n              ]\n            }\n          }\n        }\n      };\n      \n      return NextResponse.json({ success: true, documentation });\n    }
+            'DELETE /products/:id': 'Delete product'
+          },
+          quotes: {
+            'GET /quotes': 'List all quote requests',
+            'POST /quotes': 'Submit new quote request',
+            'PUT /quotes/:id': 'Update quote status'
+          },
+          materials: {
+            'GET /materials': 'List all available materials',
+            'GET /materials/:material': 'Get material properties and specifications'
+          },
+          categories: {
+            'GET /categories': 'List all product categories'
+          },
+          filters: {
+            'GET /filters': 'Get available filter options'
+          },
+          stats: {
+            'GET /stats': 'Get dashboard statistics'
+          }
+        },
+        examples: {
+          aiGenerate: {
+            endpoint: 'POST /api/products/ai-generate',
+            payload: {
+              productName: 'High Pressure Seal Ring',
+              material: 'HNBR',
+              category: 'O-Rings',
+              industry: 'Oil & Gas',
+              customNotes: 'For extreme sour gas conditions'
+            }
+          },
+          bulkUpload: {
+            endpoint: 'POST /api/products/bulk',
+            payload: {
+              products: [
+                {
+                  name: 'Product 1',
+                  sku: 'SPR-001',
+                  material: 'NBR',
+                  category: 'O-Rings'
+                }
+              ]
+            }
+          }
+        }
+      };
+      
+      return NextResponse.json({ success: true, documentation });
+    }
 
     return NextResponse.json({ success: false, error: 'Route not found' }, { status: 404 });
     
