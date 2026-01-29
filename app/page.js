@@ -1011,12 +1011,14 @@ export default function App() {
 
   // Admin Dashboard
   const AdminPage = () => {
-    const [adminView, setAdminView] = useState('dashboard');
+    const [activeTab, setActiveTab] = useState('quotes');
 
     useEffect(() => {
       if (currentView === 'admin') {
         loadQuotes();
         loadStats();
+        if (!availableMaterials.length) loadMaterials();
+        if (!availableCategories.length) loadCategories();
       }
     }, [currentView]);
 
