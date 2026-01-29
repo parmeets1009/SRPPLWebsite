@@ -1137,6 +1137,433 @@ export default function App() {
               </Card>
             </TabsContent>
 
+            <TabsContent value="ai-wizard">
+              <Card className="bg-slate-900 border-slate-800">
+                <CardHeader>
+                  <CardTitle className="text-white flex items-center gap-2">
+                    <Zap className="w-6 h-6 text-blue-400" />
+                    AI-Powered Product Creation Wizard
+                  </CardTitle>
+                  <CardDescription className="text-gray-400">
+                    Create professional product listings in minutes with AI assistance
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  {/* Progress Steps */}
+                  <div className="flex items-center justify-between mb-8">
+                    {[1, 2, 3].map((step) => (
+                      <div key={step} className="flex items-center">
+                        <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${
+                          aiWizardStep >= step ? 'bg-blue-600 text-white' : 'bg-slate-800 text-gray-400'
+                        }`}>
+                          {step}
+                        </div>
+                        {step < 3 && (
+                          <div className={`w-32 h-1 mx-2 ${
+                            aiWizardStep > step ? 'bg-blue-600' : 'bg-slate-800'
+                          }`} />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Step 1: Basic Information */}
+                  {aiWizardStep === 1 && (
+                    <div className="space-y-6">
+                      <div>
+                        <h3 className="text-xl font-semibold text-white mb-4">Step 1: Basic Product Information</h3>
+                        <p className="text-gray-400 mb-6">
+                          Enter basic details and AI will generate complete technical specifications
+                        </p>
+                      </div>
+
+                      <div className="space-y-4">
+                        <div>
+                          <Label className="text-gray-300 font-semibold">Product Name *</Label>
+                          <Input
+                            value={aiFormData.productName}
+                            onChange={(e) => setAiFormData(prev => ({ ...prev, productName: e.target.value }))}
+                            className="bg-slate-800 border-slate-700 text-white mt-2"
+                            placeholder="e.g., High Pressure Packer Element, Heavy Duty O-Ring Set"
+                          />
+                        </div>
+
+                        <div className="grid md:grid-cols-2 gap-4">
+                          <div>
+                            <Label className="text-gray-300 font-semibold">Material Compound *</Label>
+                            <Select 
+                              value={aiFormData.material} 
+                              onValueChange={(value) => {
+                                setAiFormData(prev => ({ ...prev, material: value }));
+                                loadMaterialProperties(value);
+                                if (!availableMaterials.length) loadMaterials();
+                              }}
+                            >
+                              <SelectTrigger className="bg-slate-800 border-slate-700 text-white mt-2">
+                                <SelectValue placeholder="Select material" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="HNBR">HNBR - High Temp/Pressure</SelectItem>
+                                <SelectItem value="NBR">NBR - General Purpose</SelectItem>
+                                <SelectItem value="FKM">FKM (Viton) - Chemical Resistant</SelectItem>
+                                <SelectItem value="EPDM">EPDM - Water/Steam</SelectItem>
+                                <SelectItem value="FFKM">FFKM (Kalrez) - Universal Chemical</SelectItem>
+                                <SelectItem value="Silicone">Silicone - Medical/Food Grade</SelectItem>
+                                <SelectItem value="Neoprene">Neoprene - Weather Resistant</SelectItem>
+                                <SelectItem value="AFLAS">AFLAS - Sour Gas Service</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+
+                          <div>
+                            <Label className="text-gray-300 font-semibold">Product Category *</Label>
+                            <Select 
+                              value={aiFormData.category} 
+                              onValueChange={(value) => {
+                                setAiFormData(prev => ({ ...prev, category: value }));
+                                if (!availableCategories.length) loadCategories();
+                              }}
+                            >
+                              <SelectTrigger className="bg-slate-800 border-slate-700 text-white mt-2">
+                                <SelectValue placeholder="Select category" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="Packer Elements">Packer Elements</SelectItem>
+                                <SelectItem value="O-Rings">O-Rings</SelectItem>
+                                <SelectItem value="Gaskets">Gaskets</SelectItem>
+                                <SelectItem value="Swab Cups">Swab Cups</SelectItem>
+                                <SelectItem value="Cementing Plugs">Cementing Plugs</SelectItem>
+                                <SelectItem value="Diaphragms">Diaphragms</SelectItem>
+                                <SelectItem value="Wiper Rings">Wiper Rings</SelectItem>
+                                <SelectItem value="Gas Lift Valves">Gas Lift Valves</SelectItem>
+                                <SelectItem value="Specialized Components">Specialized Components</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                        </div>
+
+                        <div>
+                          <Label className="text-gray-300 font-semibold">Primary Industry</Label>
+                          <Select 
+                            value={aiFormData.industry} 
+                            onValueChange={(value) => setAiFormData(prev => ({ ...prev, industry: value }))}
+                          >
+                            <SelectTrigger className="bg-slate-800 border-slate-700 text-white mt-2">
+                              <SelectValue placeholder="Select industry (optional)" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="Oil & Gas">Oil & Gas</SelectItem>
+                              <SelectItem value="Automotive">Automotive</SelectItem>
+                              <SelectItem value="Petrochemical">Petrochemical</SelectItem>
+                              <SelectItem value="Cementing">Cementing</SelectItem>
+                              <SelectItem value="Heavy Manufacturing">Heavy Manufacturing</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        <div>
+                          <Label className="text-gray-300 font-semibold">Additional Notes (Optional)</Label>
+                          <Textarea
+                            value={aiFormData.customNotes}
+                            onChange={(e) => setAiFormData(prev => ({ ...prev, customNotes: e.target.value }))}
+                            className="bg-slate-800 border-slate-700 text-white mt-2 min-h-24"
+                            placeholder="Any specific requirements, special features, target applications..."
+                          />
+                        </div>
+                      </div>
+
+                      {/* Material Properties Preview */}
+                      {materialProperties && (
+                        <Card className="bg-slate-800 border-slate-700 mt-6">
+                          <CardHeader>
+                            <CardTitle className="text-white text-sm">Material Properties Preview</CardTitle>
+                          </CardHeader>
+                          <CardContent className="grid md:grid-cols-3 gap-4 text-sm">
+                            <div>
+                              <div className="text-gray-400">Temperature Range</div>
+                              <div className="text-white font-medium">
+                                {materialProperties.tempRange.min}°C to {materialProperties.tempRange.max}°C
+                              </div>
+                            </div>
+                            <div>
+                              <div className="text-gray-400">Pressure Rating</div>
+                              <div className="text-white font-medium">
+                                Up to {materialProperties.pressureRating.typical} psi
+                              </div>
+                            </div>
+                            <div>
+                              <div className="text-gray-400">Hardness</div>
+                              <div className="text-white font-medium">
+                                {materialProperties.hardnessRange.typical} Shore A
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      )}
+
+                      <div className="flex gap-4 mt-8">
+                        <Button 
+                          className="flex-1 bg-blue-600 hover:bg-blue-700"
+                          onClick={() => setAiWizardStep(2)}
+                          disabled={!aiFormData.productName || !aiFormData.material || !aiFormData.category}
+                        >
+                          Continue to AI Generation
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Step 2: AI Generation */}
+                  {aiWizardStep === 2 && (
+                    <div className="space-y-6">
+                      <div>
+                        <h3 className="text-xl font-semibold text-white mb-4">Step 2: Generate with AI</h3>
+                        <p className="text-gray-400 mb-6">
+                          Our AI will generate complete technical descriptions, applications, and SEO content
+                        </p>
+                      </div>
+
+                      <Card className="bg-slate-800 border-slate-700">
+                        <CardContent className="p-6">
+                          <div className="space-y-4">
+                            <div className="flex items-start gap-3">
+                              <CheckCircle2 className="w-5 h-5 text-green-400 mt-0.5" />
+                              <div>
+                                <div className="text-white font-medium">Product Name</div>
+                                <div className="text-gray-400">{aiFormData.productName}</div>
+                              </div>
+                            </div>
+                            <div className="flex items-start gap-3">
+                              <CheckCircle2 className="w-5 h-5 text-green-400 mt-0.5" />
+                              <div>
+                                <div className="text-white font-medium">Material</div>
+                                <div className="text-gray-400">{aiFormData.material}</div>
+                              </div>
+                            </div>
+                            <div className="flex items-start gap-3">
+                              <CheckCircle2 className="w-5 h-5 text-green-400 mt-0.5" />
+                              <div>
+                                <div className="text-white font-medium">Category</div>
+                                <div className="text-gray-400">{aiFormData.category}</div>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <div className="bg-blue-900/20 border border-blue-700 rounded-lg p-6">
+                        <h4 className="text-white font-semibold mb-3">AI Will Generate:</h4>
+                        <ul className="space-y-2 text-gray-300">
+                          <li className="flex items-center gap-2">
+                            <Zap className="w-4 h-4 text-blue-400" />
+                            SEO-optimized product descriptions
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <Zap className="w-4 h-4 text-blue-400" />
+                            Technical specifications and compliance standards
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <Zap className="w-4 h-4 text-blue-400" />
+                            Industry-specific applications
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <Zap className="w-4 h-4 text-blue-400" />
+                            Chemical resistance properties
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <Zap className="w-4 h-4 text-blue-400" />
+                            SEO keywords and meta tags
+                          </li>
+                        </ul>
+                      </div>
+
+                      <div className="flex gap-4 mt-8">
+                        <Button 
+                          variant="outline"
+                          className="flex-1"
+                          onClick={() => setAiWizardStep(1)}
+                          disabled={aiGenerating}
+                        >
+                          Back
+                        </Button>
+                        <Button 
+                          className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+                          onClick={generateProductWithAI}
+                          disabled={aiGenerating}
+                        >
+                          {aiGenerating ? (
+                            <>
+                              <Clock className="w-4 h-4 mr-2 animate-spin" />
+                              Generating with AI...
+                            </>
+                          ) : (
+                            <>
+                              <Zap className="w-4 h-4 mr-2" />
+                              Generate with AI
+                            </>
+                          )}
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Step 3: Review & Save */}
+                  {aiWizardStep === 3 && aiGeneratedProduct && (
+                    <div className="space-y-6">
+                      <div>
+                        <h3 className="text-xl font-semibold text-white mb-4">Step 3: Review & Save</h3>
+                        <p className="text-gray-400 mb-6">
+                          Review the AI-generated content and make any adjustments before saving
+                        </p>
+                      </div>
+
+                      <ScrollArea className="h-[600px] pr-4">
+                        <div className="space-y-4">
+                          <Card className="bg-slate-800 border-slate-700">
+                            <CardHeader>
+                              <CardTitle className="text-white text-sm">Product Name & SKU</CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-2">
+                              <div>
+                                <Label className="text-gray-400">Name</Label>
+                                <Input
+                                  value={aiGeneratedProduct.name}
+                                  onChange={(e) => setAiGeneratedProduct(prev => ({ ...prev, name: e.target.value }))}
+                                  className="bg-slate-900 border-slate-600 text-white mt-1"
+                                />
+                              </div>
+                              <div>
+                                <Label className="text-gray-400">SKU (Auto-generated)</Label>
+                                <Input
+                                  value={aiGeneratedProduct.sku}
+                                  className="bg-slate-900 border-slate-600 text-white mt-1"
+                                  readOnly
+                                />
+                              </div>
+                            </CardContent>
+                          </Card>
+
+                          <Card className="bg-slate-800 border-slate-700">
+                            <CardHeader>
+                              <CardTitle className="text-white text-sm">Descriptions</CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-2">
+                              <div>
+                                <Label className="text-gray-400">Short Description</Label>
+                                <Textarea
+                                  value={aiGeneratedProduct.shortDescription}
+                                  onChange={(e) => setAiGeneratedProduct(prev => ({ ...prev, shortDescription: e.target.value }))}
+                                  className="bg-slate-900 border-slate-600 text-white mt-1 min-h-20"
+                                />
+                              </div>
+                              <div>
+                                <Label className="text-gray-400">Long Description</Label>
+                                <Textarea
+                                  value={aiGeneratedProduct.longDescription}
+                                  onChange={(e) => setAiGeneratedProduct(prev => ({ ...prev, longDescription: e.target.value }))}
+                                  className="bg-slate-900 border-slate-600 text-white mt-1 min-h-32"
+                                />
+                              </div>
+                            </CardContent>
+                          </Card>
+
+                          <Card className="bg-slate-800 border-slate-700">
+                            <CardHeader>
+                              <CardTitle className="text-white text-sm">Technical Specifications</CardTitle>
+                            </CardHeader>
+                            <CardContent className="grid md:grid-cols-2 gap-4 text-sm">
+                              <div>
+                                <div className="text-gray-400">Material</div>
+                                <div className="text-white">{aiGeneratedProduct.material}</div>
+                              </div>
+                              <div>
+                                <div className="text-gray-400">Hardness</div>
+                                <div className="text-white">{aiGeneratedProduct.hardness}</div>
+                              </div>
+                              <div>
+                                <div className="text-gray-400">Temperature Range</div>
+                                <div className="text-white">
+                                  {aiGeneratedProduct.tempRange.min}°C to {aiGeneratedProduct.tempRange.max}°C
+                                </div>
+                              </div>
+                              <div>
+                                <div className="text-gray-400">Pressure Rating</div>
+                                <div className="text-white">
+                                  {aiGeneratedProduct.pressureRating.value} {aiGeneratedProduct.pressureRating.unit}
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+
+                          <Card className="bg-slate-800 border-slate-700">
+                            <CardHeader>
+                              <CardTitle className="text-white text-sm">Applications</CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                              <div className="flex flex-wrap gap-2">
+                                {aiGeneratedProduct.applications.map((app, idx) => (
+                                  <Badge key={idx} variant="outline" className="text-blue-400 border-blue-500">
+                                    {app}
+                                  </Badge>
+                                ))}
+                              </div>
+                            </CardContent>
+                          </Card>
+
+                          <Card className="bg-slate-800 border-slate-700">
+                            <CardHeader>
+                              <CardTitle className="text-white text-sm">Chemical Resistance</CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                              <div className="flex flex-wrap gap-2">
+                                {aiGeneratedProduct.chemicalResistance.map((chem, idx) => (
+                                  <Badge key={idx} className="bg-green-700">
+                                    {chem}
+                                  </Badge>
+                                ))}
+                              </div>
+                            </CardContent>
+                          </Card>
+
+                          <Card className="bg-slate-800 border-slate-700">
+                            <CardHeader>
+                              <CardTitle className="text-white text-sm">SEO Keywords</CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                              <div className="flex flex-wrap gap-2">
+                                {aiGeneratedProduct.seoKeywords?.map((keyword, idx) => (
+                                  <Badge key={idx} variant="outline" className="text-gray-300">
+                                    {keyword}
+                                  </Badge>
+                                ))}
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </div>
+                      </ScrollArea>
+
+                      <div className="flex gap-4 mt-8">
+                        <Button 
+                          variant="outline"
+                          className="flex-1"
+                          onClick={() => setAiWizardStep(2)}
+                        >
+                          Back
+                        </Button>
+                        <Button 
+                          className="flex-1 bg-green-600 hover:bg-green-700"
+                          onClick={saveAIProduct}
+                        >
+                          <CheckCircle2 className="w-4 h-4 mr-2" />
+                          Save Product
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </TabsContent>
+
             <TabsContent value="products">
               <Card className="bg-slate-900 border-slate-800">
                 <CardHeader>
