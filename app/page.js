@@ -48,18 +48,7 @@ export default function App() {
   const [stats, setStats] = useState({ totalProducts: 0, totalQuotes: 0, pendingQuotes: 0 });
   const [adminActiveTab, setAdminActiveTab] = useState('quotes');
   
-  // AI Wizard State
-  const [aiWizardStep, setAiWizardStep] = useState(1);
-  const [aiFormData, setAiFormData] = useState({
-    productName: '',
-    material: '',
-    category: '',
-    industry: '',
-    customNotes: '',
-    images: ['', '']
-  });
-  const [aiGeneratedProduct, setAiGeneratedProduct] = useState(null);
-  const [aiGenerating, setAiGenerating] = useState(false);
+  // AI wizard state removed - now using AIProductWizard component
   const [materialProperties, setMaterialProperties] = useState(null);
   const [availableMaterials, setAvailableMaterials] = useState([]);
   const [availableCategories, setAvailableCategories] = useState([]);
