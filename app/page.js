@@ -1245,10 +1245,7 @@ export default function App() {
                             <Label className="text-gray-300 font-semibold">Product Category *</Label>
                             <Select 
                               value={aiFormData.category} 
-                              onValueChange={(value) => {
-                                setAiFormData(prev => ({ ...prev, category: value }));
-                                if (!availableCategories.length) loadCategories();
-                              }}
+                              onValueChange={(value) => handleAiFormChange('category', value)}
                             >
                               <SelectTrigger className="bg-slate-800 border-slate-700 text-white mt-2">
                                 <SelectValue placeholder="Select category" />
@@ -1272,7 +1269,7 @@ export default function App() {
                           <Label className="text-gray-300 font-semibold">Primary Industry</Label>
                           <Select 
                             value={aiFormData.industry} 
-                            onValueChange={(value) => setAiFormData(prev => ({ ...prev, industry: value }))}
+                            onValueChange={(value) => handleAiFormChange('industry', value)}
                           >
                             <SelectTrigger className="bg-slate-800 border-slate-700 text-white mt-2">
                               <SelectValue placeholder="Select industry (optional)" />
@@ -1291,7 +1288,7 @@ export default function App() {
                           <Label className="text-gray-300 font-semibold">Additional Notes (Optional)</Label>
                           <Textarea
                             value={aiFormData.customNotes}
-                            onChange={(e) => setAiFormData(prev => ({ ...prev, customNotes: e.target.value }))}
+                            onChange={(e) => handleAiFormChange('customNotes', e.target.value)}
                             className="bg-slate-800 border-slate-700 text-white mt-2 min-h-24"
                             placeholder="Any specific requirements, special features, target applications..."
                           />
