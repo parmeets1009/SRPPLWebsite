@@ -1,5 +1,7 @@
 import { MongoClient, ObjectId } from 'mongodb';
 import { NextResponse } from 'next/server';
+import { generateProductContent } from '@/lib/aiService';
+import { getMaterialProperties, getCategoryProperties, getAllMaterials, getAllCategories } from '@/lib/materialDatabase';
 
 let client;
 let db;
