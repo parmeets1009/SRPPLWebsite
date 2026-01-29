@@ -71,7 +71,7 @@ export default function App() {
     applyFilters();
   }, [products, filters]);
 
-  const loadProducts = async () => {
+  const loadProducts = useCallback(async () => {
     try {
       setLoading(true);
       const res = await fetch('/api/products');
@@ -84,9 +84,9 @@ export default function App() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
-  const loadFilters = async () => {
+  const loadFilters = useCallback(async () => {
     try {
       const res = await fetch('/api/filters');
       const data = await res.json();
@@ -96,7 +96,7 @@ export default function App() {
     } catch (error) {
       console.error('Error loading filters:', error);
     }
-  };
+  }, []);
 
   const loadStats = useCallback(async () => {
     try {
