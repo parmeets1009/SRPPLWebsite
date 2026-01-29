@@ -145,70 +145,7 @@ export default function App() {
     }
   }, []);
 
-  const generateProductWithAI = async () => {
-    if (!aiFormData.productName || !aiFormData.material || !aiFormData.category) {
-      alert('Please fill in Product Name, Material, and Category');
-      return;
-    }
-
-    setAiGenerating(true);
-    try {
-      const res = await fetch('/api/products/ai-generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          productName: aiFormData.productName,
-          material: aiFormData.material,
-          category: aiFormData.category,
-          industry: aiFormData.industry || 'Oil & Gas',
-          customNotes: aiFormData.customNotes,
-          images: aiFormData.images.filter(img => img.trim() !== '')
-        })
-      });
-      const data = await res.json();
-      if (data.success) {
-        setAiGeneratedProduct(data.product);
-        setAiWizardStep(3);
-      } else {
-        alert(`AI Generation failed: ${data.error}`);
-      }
-    } catch (error) {
-      console.error('Error generating product:', error);
-      alert('Failed to generate product. Please try again.');
-    } finally {
-      setAiGenerating(false);
-    }
-  };
-
-  const saveAIProduct = async () => {
-    try {
-      const res = await fetch('/api/products', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(aiGeneratedProduct)
-      });
-      const data = await res.json();
-      if (data.success) {
-        alert('Product saved successfully!');
-        // Reset wizard
-        setAiWizardStep(1);
-        setAiFormData({
-          productName: '',
-          material: '',
-          category: '',
-          industry: '',
-          customNotes: '',
-          images: ['', '']
-        });
-        setAiGeneratedProduct(null);
-        loadProducts();
-        loadStats();
-      }
-    } catch (error) {
-      console.error('Error saving product:', error);
-      alert('Failed to save product. Please try again.');
-    }
-  };
+  // AI wizard functions removed - now using AIProductWizard component
 
   // Memoized handlers for AI form to prevent re-renders
   const handleAiFormChange = useCallback((field, value) => {
