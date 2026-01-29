@@ -921,15 +921,7 @@ export default function App() {
       };
     }, [currentView, loadQuotes, loadStats]);
 
-    useEffect(() => {
-      // Load materials and categories only once when AI wizard tab becomes active
-      if (adminActiveTab === 'ai-wizard' && availableMaterials.length === 0) {
-        loadMaterials();
-      }
-      if (adminActiveTab === 'ai-wizard' && availableCategories.length === 0) {
-        loadCategories();
-      }
-    }, [adminActiveTab]);
+    // Material and category loading removed - now handled by AIProductWizard component
 
     return (
       <div className="min-h-screen bg-slate-950">
