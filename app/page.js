@@ -1066,7 +1066,7 @@ export default function App() {
           </div>
 
           {/* Tabs */}
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <Tabs value={adminActiveTab} onValueChange={setAdminActiveTab} className="w-full">
             <TabsList className="grid w-full grid-cols-3 bg-slate-900">
               <TabsTrigger value="quotes" className="data-[state=active]:bg-slate-800">Quote Requests</TabsTrigger>
               <TabsTrigger value="ai-wizard" className="data-[state=active]:bg-slate-800">🤖 AI Product Creator</TabsTrigger>
