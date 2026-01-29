@@ -1017,7 +1017,7 @@ export default function App() {
         loadQuotes();
         loadStats();
       }
-    }, [currentView, loadQuotes, loadStats]);
+    }, [currentView]);
 
     useEffect(() => {
       // Load materials and categories only when AI wizard tab is active
