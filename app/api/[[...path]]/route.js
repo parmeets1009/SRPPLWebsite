@@ -275,6 +275,47 @@ export async function GET(request) {
       });
     }
 
+    // GET /api/materials - Get all materials from database
+    if (path === 'materials') {
+      const materials = getAllMaterials();
+      return NextResponse.json({ success: true, materials });
+    }
+
+    // GET /api/materials/:material - Get specific material properties
+    if (path.startsWith('materials/')) {
+      const material = path.split('/')[1];
+      const properties = getMaterialProperties(material);
+      
+      if (!properties) {
+        return NextResponse.json({ success: false, error: 'Material not found' }, { status: 404 });
+      }
+      
+      return NextResponse.json({ success: true, material, properties });
+    }
+
+    // GET /api/categories - Get all categories
+    if (path === 'categories') {
+      const categories = getAllCategories();
+      return NextResponse.json({ success: true, categories });
+    }
+
+    // GET /api/api-docs - API Documentation
+    if (path === 'api-docs') {
+      const documentation = {
+        title: 'Satindarpal Rubber Products API',
+        version: '1.0.0',
+        baseUrl: process.env.NEXT_PUBLIC_BASE_URL + '/api',
+        authentication: 'API Key (Coming Soon)',
+        endpoints: {
+          products: {
+            'GET /products': 'List all products with optional filters (industry, category, material, search)',
+            'GET /products/:slug': 'Get single product by slug',
+            'POST /products': 'Create new product',
+            'POST /products/ai-generate': 'Generate product using AI (requires: productName, material, category, industry)',
+            'POST /products/bulk': 'Bulk upload products (array of product objects)',
+            'PUT /products/:id': 'Update product',
+            'DELETE /products/:id': 'Delete product'\n          },\n          quotes: {\n            'GET /quotes': 'List all quote requests',\n            'POST /quotes': 'Submit new quote request',\n            'PUT /quotes/:id': 'Update quote status'\n          },\n          materials: {\n            'GET /materials': 'List all available materials',\n            'GET /materials/:material': 'Get material properties and specifications'\n          },\n          categories: {\n            'GET /categories': 'List all product categories'\n          },\n          filters: {\n            'GET /filters': 'Get available filter options'\n          },\n          stats: {\n            'GET /stats': 'Get dashboard statistics'\n          }\n        },\n        examples: {\n          aiGenerate: {\n            endpoint: 'POST /api/products/ai-generate',\n            payload: {\n              productName: 'High Pressure Seal Ring',\n              material: 'HNBR',\n              category: 'O-Rings',\n              industry: 'Oil & Gas',\n              customNotes: 'For extreme sour gas conditions'\n            }\n          },\n          bulkUpload: {\n            endpoint: 'POST /api/products/bulk',\n            payload: {\n              products: [\n                {\n                  name: 'Product 1',\n                  sku: 'SPR-001',\n                  material: 'NBR',\n                  category: 'O-Rings'\n                }\n              ]\n            }\n          }\n        }\n      };\n      \n      return NextResponse.json({ success: true, documentation });\n    }
+
     return NextResponse.json({ success: false, error: 'Route not found' }, { status: 404 });
     
   } catch (error) {
