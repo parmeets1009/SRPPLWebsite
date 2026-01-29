@@ -1,104 +1,402 @@
-import { MongoClient } from 'mongodb'
-import { v4 as uuidv4 } from 'uuid'
-import { NextResponse } from 'next/server'
+import { MongoClient, ObjectId } from 'mongodb';
+import { NextResponse } from 'next/server';
 
-// MongoDB connection
-let client
-let db
+let client;
+let db;
 
-async function connectToMongo() {
-  if (!client) {
-    client = new MongoClient(process.env.MONGO_URL)
-    await client.connect()
-    db = client.db(process.env.DB_NAME)
-  }
-  return db
-}
-
-// Helper function to handle CORS
-function handleCORS(response) {
-  response.headers.set('Access-Control-Allow-Origin', process.env.CORS_ORIGINS || '*')
-  response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS')
-  response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization')
-  response.headers.set('Access-Control-Allow-Credentials', 'true')
-  return response
-}
-
-// OPTIONS handler for CORS
-export async function OPTIONS() {
-  return handleCORS(new NextResponse(null, { status: 200 }))
-}
-
-// Route handler function
-async function handleRoute(request, { params }) {
-  const { path = [] } = params
-  const route = `/${path.join('/')}`
-  const method = request.method
-
+async function connectDB() {
+  if (db) return db;
+  
   try {
-    const db = await connectToMongo()
-
-    // Root endpoint - GET /api/root (since /api/ is not accessible with catch-all)
-    if (route === '/root' && method === 'GET') {
-      return handleCORS(NextResponse.json({ message: "Hello World" }))
-    }
-    // Root endpoint - GET /api/root (since /api/ is not accessible with catch-all)
-    if (route === '/' && method === 'GET') {
-      return handleCORS(NextResponse.json({ message: "Hello World" }))
-    }
-
-    // Status endpoints - POST /api/status
-    if (route === '/status' && method === 'POST') {
-      const body = await request.json()
-      
-      if (!body.client_name) {
-        return handleCORS(NextResponse.json(
-          { error: "client_name is required" }, 
-          { status: 400 }
-        ))
-      }
-
-      const statusObj = {
-        id: uuidv4(),
-        client_name: body.client_name,
-        timestamp: new Date()
-      }
-
-      await db.collection('status_checks').insertOne(statusObj)
-      return handleCORS(NextResponse.json(statusObj))
-    }
-
-    // Status endpoints - GET /api/status
-    if (route === '/status' && method === 'GET') {
-      const statusChecks = await db.collection('status_checks')
-        .find({})
-        .limit(1000)
-        .toArray()
-
-      // Remove MongoDB's _id field from response
-      const cleanedStatusChecks = statusChecks.map(({ _id, ...rest }) => rest)
-      
-      return handleCORS(NextResponse.json(cleanedStatusChecks))
-    }
-
-    // Route not found
-    return handleCORS(NextResponse.json(
-      { error: `Route ${route} not found` }, 
-      { status: 404 }
-    ))
-
+    client = await MongoClient.connect(process.env.MONGO_URL);
+    db = client.db('satindarpal_rubber');
+    console.log('✅ MongoDB connected successfully');
+    return db;
   } catch (error) {
-    console.error('API Error:', error)
-    return handleCORS(NextResponse.json(
-      { error: "Internal server error" }, 
-      { status: 500 }
-    ))
+    console.error('❌ MongoDB connection error:', error);
+    throw error;
   }
 }
 
-// Export all HTTP methods
-export const GET = handleRoute
-export const POST = handleRoute
-export const PUT = handleRoute
-export const DELETE = handleRoute
-export const PATCH = handleRoute
+// Initialize sample data
+async function initializeData() {
+  const db = await connectDB();
+  const productsCount = await db.collection('products').countDocuments();
+  
+  if (productsCount === 0) {
+    const sampleProducts = [
+      {
+        name: 'HPHT Packer Element - HNBR Compound',
+        sku: 'SPR-PE-500-HNBR',
+        slug: 'hpht-packer-element-hnbr-10000psi',
+        category: 'Packer Elements',
+        industry: ['Oil & Gas', 'Upstream'],
+        shortDescription: 'High-pressure, high-temperature packer element for extreme downhole conditions',
+        longDescription: 'Engineered for critical sealing applications in oil and gas exploration. Features HNBR compound with exceptional resistance to sour gas environments (H2S, CO2). Designed for permanent and retrievable packer systems.',
+        material: 'HNBR',
+        hardness: '85 Shore A',
+        tempRange: { min: -40, max: 150, unit: '°C' },
+        pressureRating: { value: 10000, unit: 'psi' },
+        chemicalResistance: ['H2S', 'CO2', 'Crude Oil', 'Natural Gas', 'Amines'],
+        compliance: ['API', 'NACE MR0175', 'ISO 23936'],
+        images: [
+          'https://images.unsplash.com/photo-1591020330942-e9c3bce82096',
+          'https://images.pexels.com/photos/3283430/pexels-photo-3283430.jpeg'
+        ],
+        featured: true,
+        price: 'Request Quote',
+        applications: ['Downhole Completion', 'Well Intervention', 'Cementing Operations'],
+        dimensions: 'Custom sizes available',
+        createdAt: new Date()
+      },
+      {
+        name: 'Gas Lift Valve Rubber Components - Viton FKM',
+        sku: 'SPR-GLV-300-FKM',
+        slug: 'gas-lift-valve-viton-fkm',
+        category: 'Specialized Components',
+        industry: ['Oil & Gas', 'Upstream'],
+        shortDescription: 'Premium Viton FKM seals for gas lift valve assemblies with superior chemical resistance',
+        longDescription: 'Critical sealing components for gas lift systems. Manufactured from high-grade Viton FKM elastomer providing excellent resistance to high temperatures and aggressive chemicals. Precision-molded for consistent performance.',
+        material: 'Viton (FKM)',
+        hardness: '75 Shore A',
+        tempRange: { min: -20, max: 200, unit: '°C' },
+        pressureRating: { value: 5000, unit: 'psi' },
+        chemicalResistance: ['Hydrocarbons', 'H2S', 'CO2', 'Acids', 'Solvents'],
+        compliance: ['API', 'ISO 9001:2015'],
+        images: [
+          'https://images.unsplash.com/photo-1542274368-443d694d79aa',
+          'https://images.unsplash.com/photo-1591020330942-e9c3bce82096'
+        ],
+        featured: true,
+        price: 'Request Quote',
+        applications: ['Gas Lift Systems', 'Artificial Lift', 'Production Optimization'],
+        dimensions: 'Standard & Custom',
+        createdAt: new Date()
+      },
+      {
+        name: 'O-Ring Kit - NBR - AS568 Standard',
+        sku: 'SPR-OR-100-NBR',
+        slug: 'o-ring-kit-nbr-as568',
+        category: 'O-Rings',
+        industry: ['Automotive', 'Petrochemical', 'Heavy Manufacturing'],
+        shortDescription: 'Comprehensive NBR O-ring assortment compliant with AS568 standard specifications',
+        longDescription: 'Industrial-grade Nitrile (NBR) O-rings manufactured to AS568 dimensional standards. Ideal for general-purpose sealing in hydraulic, pneumatic, and fluid control applications. Available in dash numbers -001 to -475.',
+        material: 'NBR (Nitrile)',
+        hardness: '70 Shore A',
+        tempRange: { min: -40, max: 100, unit: '°C' },
+        pressureRating: { value: 3000, unit: 'psi' },
+        chemicalResistance: ['Petroleum Oils', 'Hydraulic Fluids', 'Water', 'Aliphatic Hydrocarbons'],
+        compliance: ['AS568', 'ISO 3601', 'ASTM D2000'],
+        images: [
+          'https://images.unsplash.com/photo-1591020330942-e9c3bce82096',
+          'https://images.pexels.com/photos/3283430/pexels-photo-3283430.jpeg'
+        ],
+        featured: true,
+        price: 'Request Quote',
+        applications: ['Hydraulic Cylinders', 'Valve Seals', 'Pump Seals', 'General Industry'],
+        dimensions: 'AS568-001 to AS568-475',
+        createdAt: new Date()
+      },
+      {
+        name: 'Cementing Plug - Top & Bottom',
+        sku: 'SPR-CP-200-HNBR',
+        slug: 'cementing-plug-top-bottom',
+        category: 'Cementing Plugs',
+        industry: ['Oil & Gas', 'Cementing'],
+        shortDescription: 'Precision-molded cementing plugs for primary and remedial cementing operations',
+        longDescription: 'High-performance cementing plugs designed for efficient cement displacement in casing operations. Features robust rubber construction with reinforced fins for reliable wiping action. Available in multiple casing sizes.',
+        material: 'HNBR / Natural Rubber Blend',
+        hardness: '80 Shore A',
+        tempRange: { min: -10, max: 120, unit: '°C' },
+        pressureRating: { value: 5000, unit: 'psi' },
+        chemicalResistance: ['Cement Slurry', 'Drilling Mud', 'Spacer Fluids'],
+        compliance: ['API 10D', 'ISO 9001:2015'],
+        images: [
+          'https://images.pexels.com/photos/3283430/pexels-photo-3283430.jpeg',
+          'https://images.unsplash.com/photo-1542274368-443d694d79aa'
+        ],
+        featured: false,
+        price: 'Request Quote',
+        applications: ['Primary Cementing', 'Remedial Cementing', 'Plug & Abandon'],
+        dimensions: '4-1/2" to 13-3/8" casing sizes',
+        createdAt: new Date()
+      },
+      {
+        name: 'Swab Cups - Bonded Fabric Reinforced',
+        sku: 'SPR-SC-400-NR',
+        slug: 'swab-cups-bonded-fabric',
+        category: 'Swab Cups',
+        industry: ['Oil & Gas', 'Upstream'],
+        shortDescription: 'Durable fabric-reinforced swab cups for wellbore cleaning and fluid removal',
+        longDescription: 'Heavy-duty swab cups featuring fabric-reinforced construction bonded to natural rubber. Designed for effective wellbore cleaning, fluid displacement, and well servicing operations. Excellent abrasion resistance.',
+        material: 'Natural Rubber (NR) with Fabric',
+        hardness: '70 Shore A',
+        tempRange: { min: -20, max: 90, unit: '°C' },
+        pressureRating: { value: 3000, unit: 'psi' },
+        chemicalResistance: ['Water-based fluids', 'Drilling Mud', 'Completion Fluids'],
+        compliance: ['API', 'ISO 9001:2015'],
+        images: [
+          'https://images.unsplash.com/photo-1591020330942-e9c3bce82096',
+          'https://images.pexels.com/photos/3283430/pexels-photo-3283430.jpeg'
+        ],
+        featured: false,
+        price: 'Request Quote',
+        applications: ['Well Swabbing', 'Fluid Recovery', 'Wellbore Cleaning'],
+        dimensions: '2-3/8" to 7" tubing sizes',
+        createdAt: new Date()
+      },
+      {
+        name: 'Custom Molded Diaphragms - EPDM',
+        sku: 'SPR-DIA-600-EPDM',
+        slug: 'custom-molded-diaphragms-epdm',
+        category: 'Diaphragms',
+        industry: ['Automotive', 'Petrochemical'],
+        shortDescription: 'Precision-molded EPDM diaphragms for valve and pump applications',
+        longDescription: 'Custom-engineered diaphragms manufactured from premium EPDM compound. Excellent resistance to water, steam, and polar fluids. Fabric-reinforced options available for high-pressure applications.',
+        material: 'EPDM',
+        hardness: '60 Shore A',
+        tempRange: { min: -50, max: 130, unit: '°C' },
+        pressureRating: { value: 2000, unit: 'psi' },
+        chemicalResistance: ['Water', 'Steam', 'Phosphate Esters', 'Ketones', 'Alcohols'],
+        compliance: ['FDA CFR 21', 'ISO 9001:2015', 'REACH'],
+        images: [
+          'https://images.pexels.com/photos/3283430/pexels-photo-3283430.jpeg',
+          'https://images.unsplash.com/photo-1542274368-443d694d79aa'
+        ],
+        featured: false,
+        price: 'Request Quote',
+        applications: ['Diaphragm Valves', 'Metering Pumps', 'Pneumatic Actuators'],
+        dimensions: 'Custom sizes per drawing',
+        createdAt: new Date()
+      }
+    ];
+    
+    await db.collection('products').insertMany(sampleProducts);
+    console.log('✅ Sample products initialized');
+  }
+}
+
+// API Routes Handler
+export async function GET(request) {
+  try {
+    const db = await connectDB();
+    await initializeData();
+    
+    const { pathname, searchParams } = new URL(request.url);
+    const path = pathname.replace('/api/', '');
+
+    // GET /api/products - Get all products with filtering
+    if (path === 'products' || path === '') {
+      const industry = searchParams.get('industry');
+      const category = searchParams.get('category');
+      const material = searchParams.get('material');
+      const search = searchParams.get('search');
+      
+      let query = {};
+      
+      if (industry) {
+        query.industry = { $in: [industry] };
+      }
+      if (category) {
+        query.category = category;
+      }
+      if (material) {
+        query.material = { $regex: material, $options: 'i' };
+      }
+      if (search) {
+        query.$or = [
+          { name: { $regex: search, $options: 'i' } },
+          { shortDescription: { $regex: search, $options: 'i' } },
+          { sku: { $regex: search, $options: 'i' } }
+        ];
+      }
+      
+      const products = await db.collection('products')
+        .find(query)
+        .sort({ featured: -1, createdAt: -1 })
+        .toArray();
+      
+      return NextResponse.json({ success: true, products });
+    }
+
+    // GET /api/products/:slug - Get single product
+    if (path.startsWith('products/')) {
+      const slug = path.split('/')[1];
+      const product = await db.collection('products').findOne({ slug });
+      
+      if (!product) {
+        return NextResponse.json({ success: false, error: 'Product not found' }, { status: 404 });
+      }
+      
+      return NextResponse.json({ success: true, product });
+    }
+
+    // GET /api/quotes - Get all quotes
+    if (path === 'quotes') {
+      const quotes = await db.collection('quotes')
+        .find({})
+        .sort({ createdAt: -1 })
+        .toArray();
+      
+      return NextResponse.json({ success: true, quotes });
+    }
+
+    // GET /api/filters - Get filter options
+    if (path === 'filters') {
+      const industries = await db.collection('products').distinct('industry');
+      const categories = await db.collection('products').distinct('category');
+      const materials = await db.collection('products').distinct('material');
+      
+      return NextResponse.json({
+        success: true,
+        filters: {
+          industries: industries.flat(),
+          categories,
+          materials
+        }
+      });
+    }
+
+    // GET /api/stats - Get dashboard stats
+    if (path === 'stats') {
+      const totalProducts = await db.collection('products').countDocuments();
+      const totalQuotes = await db.collection('quotes').countDocuments();
+      const pendingQuotes = await db.collection('quotes').countDocuments({ status: 'pending' });
+      
+      return NextResponse.json({
+        success: true,
+        stats: {
+          totalProducts,
+          totalQuotes,
+          pendingQuotes
+        }
+      });
+    }
+
+    return NextResponse.json({ success: false, error: 'Route not found' }, { status: 404 });
+    
+  } catch (error) {
+    console.error('API Error:', error);
+    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+  }
+}
+
+export async function POST(request) {
+  try {
+    const db = await connectDB();
+    const { pathname } = new URL(request.url);
+    const path = pathname.replace('/api/', '');
+    const body = await request.json();
+
+    // POST /api/quotes - Submit RFQ
+    if (path === 'quotes') {
+      const quote = {
+        ...body,
+        status: 'pending',
+        createdAt: new Date()
+      };
+      
+      const result = await db.collection('quotes').insertOne(quote);
+      
+      return NextResponse.json({
+        success: true,
+        message: 'Quote request submitted successfully',
+        quoteId: result.insertedId
+      });
+    }
+
+    // POST /api/products - Add new product
+    if (path === 'products') {
+      const product = {
+        ...body,
+        createdAt: new Date()
+      };
+      
+      const result = await db.collection('products').insertOne(product);
+      
+      return NextResponse.json({
+        success: true,
+        message: 'Product added successfully',
+        productId: result.insertedId
+      });
+    }
+
+    return NextResponse.json({ success: false, error: 'Route not found' }, { status: 404 });
+    
+  } catch (error) {
+    console.error('API Error:', error);
+    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+  }
+}
+
+export async function PUT(request) {
+  try {
+    const db = await connectDB();
+    const { pathname } = new URL(request.url);
+    const path = pathname.replace('/api/', '');
+    const body = await request.json();
+
+    // PUT /api/products/:id - Update product
+    if (path.startsWith('products/')) {
+      const id = path.split('/')[1];
+      const { _id, ...updateData } = body;
+      
+      await db.collection('products').updateOne(
+        { _id: new ObjectId(id) },
+        { $set: { ...updateData, updatedAt: new Date() } }
+      );
+      
+      return NextResponse.json({
+        success: true,
+        message: 'Product updated successfully'
+      });
+    }
+
+    // PUT /api/quotes/:id - Update quote status
+    if (path.startsWith('quotes/')) {
+      const id = path.split('/')[1];
+      const { status } = body;
+      
+      await db.collection('quotes').updateOne(
+        { _id: new ObjectId(id) },
+        { $set: { status, updatedAt: new Date() } }
+      );
+      
+      return NextResponse.json({
+        success: true,
+        message: 'Quote status updated successfully'
+      });
+    }
+
+    return NextResponse.json({ success: false, error: 'Route not found' }, { status: 404 });
+    
+  } catch (error) {
+    console.error('API Error:', error);
+    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+  }
+}
+
+export async function DELETE(request) {
+  try {
+    const db = await connectDB();
+    const { pathname } = new URL(request.url);
+    const path = pathname.replace('/api/', '');
+
+    // DELETE /api/products/:id
+    if (path.startsWith('products/')) {
+      const id = path.split('/')[1];
+      await db.collection('products').deleteOne({ _id: new ObjectId(id) });
+      
+      return NextResponse.json({
+        success: true,
+        message: 'Product deleted successfully'
+      });
+    }
+
+    return NextResponse.json({ success: false, error: 'Route not found' }, { status: 404 });
+    
+  } catch (error) {
+    console.error('API Error:', error);
+    return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+  }
+}
