@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Textarea } from '@/components/ui/textarea';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Search, Filter, Settings, Package, ShoppingCart, CheckCircle2, Award, Globe, TrendingUp, FileText, Phone, Mail, MapPin, ChevronRight, Star, Zap, Shield, Clock } from 'lucide-react';
+import AIProductWizard from '@/components/AIProductWizard';
 
 // Memoized AI Wizard Step 1 Component
 const AIWizardStep1 = memo(({ 
