@@ -1175,23 +1175,7 @@ export default function App() {
                 loadProducts();
                 loadStats();
               }} />
-                  {/* Progress Steps */}
-                  <div className="flex items-center justify-between mb-8">
-                    {[1, 2, 3].map((step) => (
-                      <div key={step} className="flex items-center">
-                        <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${
-                          aiWizardStep >= step ? 'bg-blue-600 text-white' : 'bg-slate-800 text-gray-400'
-                        }`}>
-                          {step}
-                        </div>
-                        {step < 3 && (
-                          <div className={`w-32 h-1 mx-2 ${
-                            aiWizardStep > step ? 'bg-blue-600' : 'bg-slate-800'
-                          }`} />
-                        )}
-                      </div>
-                    ))}
-                  </div>
+                  {/* Old content removed */}
 
                   {/* Step 1: Basic Information */}
                   {aiWizardStep === 1 && (
