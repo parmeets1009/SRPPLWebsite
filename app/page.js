@@ -103,45 +103,7 @@ export default function App() {
     }
   }, []);
 
-  const loadMaterials = useCallback(async () => {
-    try {
-      const res = await fetch('/api/materials');
-      const data = await res.json();
-      if (data.success) {
-        setAvailableMaterials(data.materials);
-      }
-    } catch (error) {
-      console.error('Error loading materials:', error);
-    }
-  }, []);
-
-  const loadCategories = useCallback(async () => {
-    try {
-      const res = await fetch('/api/categories');
-      const data = await res.json();
-      if (data.success) {
-        setAvailableCategories(data.categories);
-      }
-    } catch (error) {
-      console.error('Error loading categories:', error);
-    }
-  }, []);
-
-  const loadMaterialProperties = useCallback(async (material) => {
-    if (!material) {
-      setMaterialProperties(null);
-      return;
-    }
-    try {
-      const res = await fetch(`/api/materials/${material}`);
-      const data = await res.json();
-      if (data.success) {
-        setMaterialProperties(data.properties);
-      }
-    } catch (error) {
-      console.error('Error loading material properties:', error);
-    }
-  }, []);
+  // Material and category loading functions removed - now handled by AIProductWizard component
 
   // AI wizard functions removed - now using AIProductWizard component
 
