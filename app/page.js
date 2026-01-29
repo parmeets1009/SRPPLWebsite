@@ -1175,18 +1175,7 @@ export default function App() {
                 loadProducts();
                 loadStats();
               }} />
-                  {/* Old content removed */}
-
-                  {/* Step 1: Basic Information */}
-                  {aiWizardStep === 1 && (
-                    <AIWizardStep1
-                      aiFormData={aiFormData}
-                      onFormChange={handleAiFormChange}
-                      onMaterialChange={handleMaterialChange}
-                      materialProperties={materialProperties}
-                      onNextStep={() => setAiWizardStep(2)}
-                    />
-                  )}
+                  {/* All old AI wizard content removed */}
 
                   {/* Step 2: AI Generation */}
                   {aiWizardStep === 2 && (
