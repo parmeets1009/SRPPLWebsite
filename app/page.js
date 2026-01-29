@@ -43,6 +43,22 @@ export default function App() {
   });
   const [quotes, setQuotes] = useState([]);
   const [stats, setStats] = useState({ totalProducts: 0, totalQuotes: 0, pendingQuotes: 0 });
+  
+  // AI Wizard State
+  const [aiWizardStep, setAiWizardStep] = useState(1);
+  const [aiFormData, setAiFormData] = useState({
+    productName: '',
+    material: '',
+    category: '',
+    industry: '',
+    customNotes: '',
+    images: ['', '']
+  });
+  const [aiGeneratedProduct, setAiGeneratedProduct] = useState(null);
+  const [aiGenerating, setAiGenerating] = useState(false);
+  const [materialProperties, setMaterialProperties] = useState(null);
+  const [availableMaterials, setAvailableMaterials] = useState([]);
+  const [availableCategories, setAvailableCategories] = useState([]);
 
   useEffect(() => {
     loadProducts();
