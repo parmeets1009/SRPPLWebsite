@@ -218,6 +218,16 @@ export default function App() {
     }
   };
 
+  // Memoized handlers for AI form to prevent re-renders
+  const handleAiFormChange = useCallback((field, value) => {
+    setAiFormData(prev => ({ ...prev, [field]: value }));
+  }, []);
+
+  const handleMaterialChange = useCallback((value) => {
+    setAiFormData(prev => ({ ...prev, material: value }));
+    loadMaterialProperties(value);
+  }, [loadMaterialProperties]);
+
   const loadQuotes = useCallback(async () => {
     try {
       const res = await fetch('/api/quotes');
