@@ -1212,7 +1212,7 @@ export default function App() {
                           <Label className="text-gray-300 font-semibold">Product Name *</Label>
                           <Input
                             value={aiFormData.productName}
-                            onChange={(e) => setAiFormData(prev => ({ ...prev, productName: e.target.value }))}
+                            onChange={(e) => handleAiFormChange('productName', e.target.value)}
                             className="bg-slate-800 border-slate-700 text-white mt-2"
                             placeholder="e.g., High Pressure Packer Element, Heavy Duty O-Ring Set"
                           />
