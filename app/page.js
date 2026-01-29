@@ -1015,15 +1015,13 @@ export default function App() {
 
   // Admin Dashboard
   const AdminPage = () => {
-    const [dataLoaded, setDataLoaded] = useState(false);
-
     useEffect(() => {
-      if (currentView === 'admin' && !dataLoaded) {
+      if (currentView === 'admin' && !adminDataLoadedRef.current) {
         loadQuotes();
         loadStats();
-        setDataLoaded(true);
+        adminDataLoadedRef.current = true;
       }
-    }, [currentView, dataLoaded, loadQuotes, loadStats]);
+    }, [currentView, loadQuotes, loadStats]);
 
     useEffect(() => {
       // Load materials and categories only when AI wizard tab is active
