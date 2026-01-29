@@ -1012,8 +1012,6 @@ export default function App() {
 
   // Admin Dashboard
   const AdminPage = () => {
-    const [activeTab, setActiveTab] = useState('quotes');
-
     useEffect(() => {
       if (currentView === 'admin') {
         loadQuotes();
@@ -1023,11 +1021,11 @@ export default function App() {
 
     useEffect(() => {
       // Load materials and categories only when AI wizard tab is active
-      if (activeTab === 'ai-wizard') {
+      if (adminActiveTab === 'ai-wizard') {
         if (!availableMaterials.length) loadMaterials();
         if (!availableCategories.length) loadCategories();
       }
-    }, [activeTab]);
+    }, [adminActiveTab]);
 
     return (
       <div className="min-h-screen bg-slate-950">
