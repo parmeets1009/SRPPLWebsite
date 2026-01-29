@@ -1017,10 +1017,16 @@ export default function App() {
       if (currentView === 'admin') {
         loadQuotes();
         loadStats();
+      }
+    }, [currentView]);
+
+    useEffect(() => {
+      // Load materials and categories only when AI wizard tab is active
+      if (activeTab === 'ai-wizard') {
         if (!availableMaterials.length) loadMaterials();
         if (!availableCategories.length) loadCategories();
       }
-    }, [currentView]);
+    }, [activeTab]);
 
     return (
       <div className="min-h-screen bg-slate-950">
