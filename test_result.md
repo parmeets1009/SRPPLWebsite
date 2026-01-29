@@ -102,7 +102,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Test the Satindarpal Rubber Products B2B platform backend API endpoints for product catalog, filtering, RFQ system, and admin dashboard stats"
+user_problem_statement: "Test the complete AI Product Creation system APIs with Material Intelligence Database and Google Gemini 2.5 Flash integration"
 
 backend:
   - task: "GET /api/products - Get all products"
