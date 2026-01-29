@@ -49,9 +49,7 @@ export default function App() {
   const [adminActiveTab, setAdminActiveTab] = useState('quotes');
   
   // AI wizard state removed - now using AIProductWizard component
-  const [materialProperties, setMaterialProperties] = useState(null);
-  const [availableMaterials, setAvailableMaterials] = useState([]);
-  const [availableCategories, setAvailableCategories] = useState([]);
+  // Material properties state removed - now handled by AIProductWizard component
   
   // Use ref to track if admin data has been loaded
   const adminDataLoadedRef = useRef(false);
