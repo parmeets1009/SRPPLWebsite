@@ -1021,15 +1021,24 @@ export default function App() {
         loadStats();
         adminDataLoadedRef.current = true;
       }
+      
+      // Reset the ref when leaving admin view
+      return () => {
+        if (currentView !== 'admin') {
+          adminDataLoadedRef.current = false;
+        }
+      };
     }, [currentView, loadQuotes, loadStats]);
 
     useEffect(() => {
-      // Load materials and categories only when AI wizard tab is active
-      if (adminActiveTab === 'ai-wizard') {
-        if (!availableMaterials.length) loadMaterials();
-        if (!availableCategories.length) loadCategories();
+      // Load materials and categories only once when AI wizard tab becomes active
+      if (adminActiveTab === 'ai-wizard' && availableMaterials.length === 0) {
+        loadMaterials();
       }
-    }, [adminActiveTab, availableMaterials.length, availableCategories.length, loadMaterials, loadCategories]);
+      if (adminActiveTab === 'ai-wizard' && availableCategories.length === 0) {
+        loadCategories();
+      }
+    }, [adminActiveTab]);
 
     return (
       <div className="min-h-screen bg-slate-950">
