@@ -43,6 +43,7 @@ export default function App() {
   });
   const [quotes, setQuotes] = useState([]);
   const [stats, setStats] = useState({ totalProducts: 0, totalQuotes: 0, pendingQuotes: 0 });
+  const [adminActiveTab, setAdminActiveTab] = useState('quotes');
   
   // AI Wizard State
   const [aiWizardStep, setAiWizardStep] = useState(1);
