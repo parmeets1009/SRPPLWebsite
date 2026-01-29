@@ -406,7 +406,19 @@ export async function POST(request) {
           generatedProduct.images = images;
         } else {
           // Default placeholder images
-          generatedProduct.images = [\n            'https://images.unsplash.com/photo-1591020330942-e9c3bce82096',\n            'https://images.pexels.com/photos/3283430/pexels-photo-3283430.jpeg'\n          ];\n        }\n        \n        generatedProduct.createdAt = new Date();\n        \n        return NextResponse.json({\n          success: true,\n          message: 'Product generated successfully with AI',\n          product: generatedProduct\n        });\n      } catch (aiError) {\n        console.error('AI Generation Error:', aiError);\n        return NextResponse.json({ \n          success: false, \n          error: `AI generation failed: ${aiError.message}` \n        }, { status: 500 });\n      }\n    }
+          generatedProduct.images = [
+            'https://images.unsplash.com/photo-1591020330942-e9c3bce82096',
+            'https://images.pexels.com/photos/3283430/pexels-photo-3283430.jpeg'
+          ];
+        }
+        
+        generatedProduct.createdAt = new Date();
+        
+        return NextResponse.json({
+          success: true,
+          message: 'Product generated successfully with AI',
+          product: generatedProduct
+        });\n      } catch (aiError) {\n        console.error('AI Generation Error:', aiError);\n        return NextResponse.json({ \n          success: false, \n          error: `AI generation failed: ${aiError.message}` \n        }, { status: 500 });\n      }\n    }
 
     // POST /api/products/bulk - Bulk product upload (for ERP integration)
     if (path === 'products/bulk') {
