@@ -147,15 +147,7 @@ export default function App() {
 
   // AI wizard functions removed - now using AIProductWizard component
 
-  // Memoized handlers for AI form to prevent re-renders
-  const handleAiFormChange = useCallback((field, value) => {
-    setAiFormData(prev => ({ ...prev, [field]: value }));
-  }, []);
-
-  const handleMaterialChange = useCallback((value) => {
-    setAiFormData(prev => ({ ...prev, material: value }));
-    loadMaterialProperties(value);
-  }, [loadMaterialProperties]);
+  // AI form handlers removed - now using AIProductWizard component
 
   const loadQuotes = useCallback(async () => {
     try {
