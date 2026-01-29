@@ -60,6 +60,9 @@ export default function App() {
   const [materialProperties, setMaterialProperties] = useState(null);
   const [availableMaterials, setAvailableMaterials] = useState([]);
   const [availableCategories, setAvailableCategories] = useState([]);
+  
+  // Use ref to track if admin data has been loaded
+  const adminDataLoadedRef = useRef(false);
 
   useEffect(() => {
     loadProducts();
