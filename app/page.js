@@ -1012,12 +1012,15 @@ export default function App() {
 
   // Admin Dashboard
   const AdminPage = () => {
+    const [dataLoaded, setDataLoaded] = useState(false);
+
     useEffect(() => {
-      if (currentView === 'admin') {
+      if (currentView === 'admin' && !dataLoaded) {
         loadQuotes();
         loadStats();
+        setDataLoaded(true);
       }
-    }, [currentView]);
+    }, [currentView, dataLoaded, loadQuotes, loadStats]);
 
     useEffect(() => {
       // Load materials and categories only when AI wizard tab is active
@@ -1025,7 +1028,7 @@ export default function App() {
         if (!availableMaterials.length) loadMaterials();
         if (!availableCategories.length) loadCategories();
       }
-    }, [adminActiveTab]);
+    }, [adminActiveTab, availableMaterials.length, availableCategories.length, loadMaterials, loadCategories]);
 
     return (
       <div className="min-h-screen bg-slate-950">
