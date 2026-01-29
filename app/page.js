@@ -215,7 +215,7 @@ export default function App() {
     }
   };
 
-  const loadQuotes = async () => {
+  const loadQuotes = useCallback(async () => {
     try {
       const res = await fetch('/api/quotes');
       const data = await res.json();
@@ -225,7 +225,7 @@ export default function App() {
     } catch (error) {
       console.error('Error loading quotes:', error);
     }
-  };
+  }, []);
 
   const applyFilters = () => {
     let filtered = [...products];
