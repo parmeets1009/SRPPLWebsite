@@ -1060,8 +1060,9 @@ export default function App() {
 
           {/* Tabs */}
           <Tabs defaultValue="quotes" className="w-full">
-            <TabsList className="grid w-full grid-cols-2 bg-slate-900">
+            <TabsList className="grid w-full grid-cols-3 bg-slate-900">
               <TabsTrigger value="quotes" className="data-[state=active]:bg-slate-800">Quote Requests</TabsTrigger>
+              <TabsTrigger value="ai-wizard" className="data-[state=active]:bg-slate-800">🤖 AI Product Creator</TabsTrigger>
               <TabsTrigger value="products" className="data-[state=active]:bg-slate-800">Products</TabsTrigger>
             </TabsList>
 
