@@ -269,6 +269,59 @@ export default function AIProductWizard({ onProductSaved }) {
                   placeholder="Any specific requirements, special features, target applications..."
                 />
               </div>
+
+              <div>
+                <Label className="text-gray-300 font-semibold">Product Images</Label>
+                <p className="text-gray-500 text-sm mt-1 mb-3">Upload product images or add image URLs</p>
+                
+                <div className="space-y-3">
+                  {/* File Upload */}
+                  <div>
+                    <label className="flex items-center justify-center w-full h-32 px-4 transition bg-slate-800 border-2 border-slate-700 border-dashed rounded-lg appearance-none cursor-pointer hover:border-blue-500 focus:outline-none">
+                      <div className="flex flex-col items-center space-y-2">
+                        <Upload className="w-8 h-8 text-gray-400" />
+                        <span className="font-medium text-gray-400">
+                          Click to upload images
+                        </span>
+                        <span className="text-sm text-gray-500">PNG, JPG, WebP up to 10MB</span>
+                      </div>
+                      <input
+                        type="file"
+                        className="hidden"
+                        accept="image/*"
+                        multiple
+                        onChange={handleImageUpload}
+                      />
+                    </label>
+                  </div>
+
+                  {/* Image Previews */}
+                  {imagePreview.length > 0 && (
+                    <div className="grid grid-cols-3 gap-3">
+                      {imagePreview.map((img, idx) => (
+                        <div key={idx} className="relative group">
+                          <img
+                            src={img}
+                            alt={`Product ${idx + 1}`}
+                            className="w-full h-32 object-cover rounded-lg border-2 border-slate-700"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => removeImage(idx)}
+                            className="absolute -top-2 -right-2 bg-red-600 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="text-sm text-gray-500 text-center">
+                    {imagePreview.length === 0 ? 'No images added yet' : `${imagePreview.length} image(s) added`}
+                  </div>
+                </div>
+              </div>
             </div>
 
             {materialProperties && (
