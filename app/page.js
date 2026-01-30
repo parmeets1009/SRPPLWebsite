@@ -191,34 +191,27 @@ export default function App() {
 
   // Home Page
   const HomePage = () => (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900">
+    <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative h-[600px] overflow-hidden">
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ 
-            backgroundImage: `linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), url('https://images.unsplash.com/photo-1513295202663-54cd69dd2b43')`,
-            backgroundPosition: 'center'
-          }}
-        />
+      <section className="relative h-[600px] overflow-hidden gradient-hero">
         <div className="relative container mx-auto px-6 h-full flex items-center">
           <div className="max-w-3xl text-white">
             <div className="flex items-center gap-2 mb-4">
-              <Shield className="w-8 h-8 text-blue-400" />
-              <Badge variant="outline" className="text-blue-300 border-blue-400">ISO 9001:2015 Certified</Badge>
+              <Shield className="w-8 h-8 text-primary-400" />
+              <Badge variant="outline" className="text-primary-400 border-primary-400">ISO 9001:2015 Certified</Badge>
             </div>
             <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-              Critical Sealing Solutions for <span className="text-blue-400">Extreme Environments</span>
+              Critical Sealing Solutions for <span className="text-primary-400">Extreme Environments</span>
             </h1>
-            <p className="text-xl mb-8 text-gray-300">
+            <p className="text-xl mb-8 text-primary-100">
               Engineered polymer components for Oil & Gas, Petrochemical, and Automotive applications. 
               15 years of zero-failure reliability.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Button size="lg" onClick={() => setCurrentView('products')} className="bg-blue-600 hover:bg-blue-700">
+              <Button size="lg" onClick={() => setCurrentView('products')} className="bg-primary-500 hover:bg-primary-400 glow-lime">
                 <Package className="mr-2 h-5 w-5" /> Explore Products
               </Button>
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-slate-900">
+              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-steel-900">
                 <FileText className="mr-2 h-5 w-5" /> Download Catalog
               </Button>
             </div>
