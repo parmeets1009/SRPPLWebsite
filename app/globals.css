@@ -67,11 +67,11 @@
     --radius: 0.5rem;
 
     /* Chart Colors */
-    --chart-1: 27 122 64;               /* primary-700 */
-    --chart-2: 3 105 161;               /* oil-blue */
-    --chart-3: 249 115 22;              /* safety-orange */
+    --chart-1: 80 170 70;                /* primary-700 */
+    --chart-2: 3 105 161;                /* oil-blue */
+    --chart-3: 249 115 22;               /* safety-orange */
     --chart-4: 220 38 38;                /* heat-red */
-    --chart-5: 20 184 166;              /* cyber-teal */
+    --chart-5: 20 184 166;               /* cyber-teal */
   }
 
   .dark {
