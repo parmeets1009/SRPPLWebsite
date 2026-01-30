@@ -13,14 +13,16 @@
     --color-primary-400: 170 245 170;    /* Light Lime */
     --color-primary-100: 230 250 230;    /* Mint Tint */
 
-    /* Secondary Palette (Industrial Tech) */
-    --color-steel-900: 26 29 33;        /* #1A1D21 - Gunmetal */
-    --color-steel-800: 44 49 56;        /* #2C3138 - Charcoal */
-    --color-steel-700: 61 68 80;        /* #3D4450 - Slate */
-    --color-steel-600: 74 85 104;       /* #4A5568 - Industrial Gray */
-    --color-steel-400: 148 163 184;     /* #94A3B8 - Steel Blue-Gray */
-    --color-steel-200: 226 232 240;     /* #E2E8F0 - Light Steel */
-    --color-steel-100: 241 245 249;     /* #F1F5F9 - Off-White */
+    /* Secondary Palette (Industrial Tech - From Logo) */
+    --color-steel-900: 32 32 32;         /* Logo Black #202020 */
+    --color-steel-800: 44 49 56;         /* Charcoal */
+    --color-steel-700: 61 68 80;         /* Slate */
+    --color-steel-600: 74 85 104;        /* Industrial Gray */
+    --color-steel-500: 128 128 128;      /* Medium Gray #808080 (Logo descriptor text) */
+    --color-steel-400: 148 163 184;      /* Steel Blue-Gray */
+    --color-steel-300: 169 169 169;      /* Light Gray #A9A9A9 (Logo tagline) */
+    --color-steel-200: 226 232 240;      /* Light Steel */
+    --color-steel-100: 245 245 245;      /* Off-White */
 
     /* Accent Palette (Safety & Action) */
     --color-safety-orange: 249 115 22;  /* #F97316 - OSHA Safety Orange */
