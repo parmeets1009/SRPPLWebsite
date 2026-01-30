@@ -26,15 +26,16 @@ module.exports = {
                         primary: {
                                 DEFAULT: 'hsl(var(--primary))',
                                 foreground: 'hsl(var(--primary-foreground))',
-                                900: 'rgb(25 70 40)',          /* Deep Green */
-                                800: 'rgb(35 90 55)',          /* Dark Green */
-                                700: 'rgb(45 115 70)',         /* Professional Green */
-                                600: 'rgb(60 140 90)',         /* Medium Green */
-                                500: 'rgb(75 165 110)',        /* Balanced Green */
-                                400: 'rgb(100 190 135)',       /* Light Green */
-                                300: 'rgb(140 210 170)',       /* Soft Green */
-                                200: 'rgb(180 230 200)',       /* Pale Green */
-                                100: 'rgb(230 248 238)'        /* Mint Tint */
+                                50: 'rgb(236 253 245)',
+                                100: 'rgb(209 250 229)',
+                                200: 'rgb(167 243 208)',
+                                300: 'rgb(110 231 183)',
+                                400: 'rgb(52 211 153)',
+                                500: 'rgb(16 185 129)',
+                                600: 'rgb(5 150 105)',
+                                700: 'rgb(4 120 87)',
+                                800: 'rgb(6 95 70)',
+                                900: 'rgb(6 78 59)'
                         },
                         secondary: {
                                 DEFAULT: 'hsl(var(--secondary))',
