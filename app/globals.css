@@ -4,13 +4,14 @@
 
 @layer base {
   :root {
-    /* Satindarpal Primary Palette (Brand Identity) */
-    --color-primary-900: 13 51 32;      /* #0D3320 - Deepest Forest */
-    --color-primary-800: 20 90 50;      /* #145A32 - Dark Emerald */
-    --color-primary-700: 27 122 64;     /* #1B7A40 - Brand Green */
-    --color-primary-600: 33 150 83;     /* #219653 - Vibrant Green */
-    --color-primary-500: 76 175 80;     /* #4CAF50 - Classic Emerald */
-    --color-primary-100: 232 245 233;   /* #E8F5E9 - Mint Tint */
+    /* Satindarpal Primary Palette (Vibrant Lime Green from Logo) */
+    --color-primary-900: 60 130 50;      /* Deep Lime-Green */
+    --color-primary-800: 70 150 60;      /* Rich Lime */
+    --color-primary-700: 80 170 70;      /* Brand Lime (Logo color) */
+    --color-primary-600: 100 200 80;     /* Bright Lime */
+    --color-primary-500: 144 238 144;    /* Vibrant Lime (#90EE90) */
+    --color-primary-400: 170 245 170;    /* Light Lime */
+    --color-primary-100: 230 250 230;    /* Mint Tint */
 
     /* Secondary Palette (Industrial Tech) */
     --color-steel-900: 26 29 33;        /* #1A1D21 - Gunmetal */
