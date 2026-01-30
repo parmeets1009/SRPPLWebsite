@@ -26,35 +26,36 @@ module.exports = {
                         primary: {
                                 DEFAULT: 'hsl(var(--primary))',
                                 foreground: 'hsl(var(--primary-foreground))',
-                                900: 'rgb(60 130 50)',        /* Deep Lime-Green */
-                                800: 'rgb(70 150 60)',        /* Rich Lime */
-                                700: 'rgb(80 170 70)',        /* Brand Lime */
-                                600: 'rgb(100 200 80)',       /* Bright Lime */
-                                500: 'rgb(144 238 144)',      /* Vibrant Lime #90EE90 */
-                                400: 'rgb(170 245 170)',      /* Light Lime */
-                                100: 'rgb(230 250 230)'       /* Mint Tint */
+                                900: 'rgb(21 51 32)',          /* Deep Forest */
+                                800: 'rgb(30 70 45)',          /* Dark Pine */
+                                700: 'rgb(42 93 60)',          /* Professional Green */
+                                600: 'rgb(56 120 78)',         /* Medium Green */
+                                500: 'rgb(71 147 95)',         /* Balanced Green */
+                                400: 'rgb(95 176 124)',        /* Sage Green */
+                                100: 'rgb(232 245 237)'        /* Mint Wash */
                         },
                         secondary: {
                                 DEFAULT: 'hsl(var(--secondary))',
                                 foreground: 'hsl(var(--secondary-foreground))'
                         },
                         steel: {
-                                900: 'rgb(var(--color-steel-900))',
-                                800: 'rgb(var(--color-steel-800))',
-                                700: 'rgb(var(--color-steel-700))',
-                                600: 'rgb(var(--color-steel-600))',
-                                400: 'rgb(var(--color-steel-400))',
-                                200: 'rgb(var(--color-steel-200))',
-                                100: 'rgb(var(--color-steel-100))'
-                        },
-                        safety: {
-                                orange: 'rgb(var(--color-safety-orange))',
-                                red: 'rgb(var(--color-heat-red))'
+                                950: 'rgb(12 15 18)',
+                                900: 'rgb(23 26 31)',
+                                800: 'rgb(38 43 51)',
+                                700: 'rgb(55 63 75)',
+                                600: 'rgb(107 114 128)',
+                                500: 'rgb(156 163 175)',
+                                400: 'rgb(209 213 219)',
+                                300: 'rgb(229 231 235)',
+                                200: 'rgb(243 244 246)',
+                                100: 'rgb(249 250 251)'
                         },
                         industrial: {
-                                oil: 'rgb(var(--color-oil-blue))',
-                                gold: 'rgb(var(--color-gold))',
-                                teal: 'rgb(var(--color-cyber-teal))'
+                                gold: 'rgb(212 175 55)',
+                                copper: 'rgb(184 115 51)',
+                                orange: 'rgb(234 88 12)',
+                                blue: 'rgb(37 99 235)',
+                                cyan: 'rgb(6 182 212)'
                         },
                         status: {
                                 success: 'rgb(var(--status-success))',
