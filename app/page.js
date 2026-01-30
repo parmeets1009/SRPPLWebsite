@@ -1070,30 +1070,30 @@ export default function App() {
 
   // Navigation
   const Navigation = () => (
-    <nav className="bg-slate-900 border-b border-slate-800 sticky top-0 z-50">
+    <nav className="bg-steel-900 border-b border-steel-700 sticky top-0 z-50">
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-8">
-            <button onClick={() => setCurrentView('home')} className="text-white font-bold text-xl hover:text-blue-400 transition-colors">
+            <button onClick={() => setCurrentView('home')} className="text-white font-bold text-xl hover:text-primary-500 transition-colors">
               SATINDARPAL RUBBER
             </button>
             <div className="hidden md:flex gap-6">
-              <button onClick={() => setCurrentView('home')} className={`text-sm ${currentView === 'home' ? 'text-blue-400' : 'text-gray-400 hover:text-white'}`}>
+              <button onClick={() => setCurrentView('home')} className={`text-sm ${currentView === 'home' ? 'text-primary-500' : 'text-gray-400 hover:text-white'}`}>
                 Home
               </button>
-              <button onClick={() => setCurrentView('products')} className={`text-sm ${currentView === 'products' ? 'text-blue-400' : 'text-gray-400 hover:text-white'}`}>
+              <button onClick={() => setCurrentView('products')} className={`text-sm ${currentView === 'products' ? 'text-primary-500' : 'text-gray-400 hover:text-white'}`}>
                 Products
               </button>
-              <button onClick={() => setCurrentView('rfq')} className={`text-sm ${currentView === 'rfq' ? 'text-blue-400' : 'text-gray-400 hover:text-white'}`}>
+              <button onClick={() => setCurrentView('rfq')} className={`text-sm ${currentView === 'rfq' ? 'text-primary-500' : 'text-gray-400 hover:text-white'}`}>
                 Request Quote
               </button>
-              <button onClick={() => setCurrentView('admin')} className={`text-sm ${currentView === 'admin' ? 'text-blue-400' : 'text-gray-400 hover:text-white'}`}>
+              <button onClick={() => setCurrentView('admin')} className={`text-sm ${currentView === 'admin' ? 'text-primary-500' : 'text-gray-400 hover:text-white'}`}>
                 Admin
               </button>
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <Badge variant="outline" className="text-blue-400 border-blue-500">
+            <Badge variant="outline" className="text-primary-500 border-primary-500">
               <Award className="w-4 h-4 mr-1" /> ISO 9001:2015
             </Badge>
           </div>
