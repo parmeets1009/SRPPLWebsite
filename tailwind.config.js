@@ -26,12 +26,13 @@ module.exports = {
                         primary: {
                                 DEFAULT: 'hsl(var(--primary))',
                                 foreground: 'hsl(var(--primary-foreground))',
-                                900: 'rgb(var(--color-primary-900))',
-                                800: 'rgb(var(--color-primary-800))',
-                                700: 'rgb(var(--color-primary-700))',
-                                600: 'rgb(var(--color-primary-600))',
-                                500: 'rgb(var(--color-primary-500))',
-                                100: 'rgb(var(--color-primary-100))'
+                                900: 'rgb(60 130 50)',        /* Deep Lime-Green */
+                                800: 'rgb(70 150 60)',        /* Rich Lime */
+                                700: 'rgb(80 170 70)',        /* Brand Lime */
+                                600: 'rgb(100 200 80)',       /* Bright Lime */
+                                500: 'rgb(144 238 144)',      /* Vibrant Lime #90EE90 */
+                                400: 'rgb(170 245 170)',      /* Light Lime */
+                                100: 'rgb(230 250 230)'       /* Mint Tint */
                         },
                         secondary: {
                                 DEFAULT: 'hsl(var(--secondary))',
