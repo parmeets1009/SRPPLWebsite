@@ -336,7 +336,7 @@ export default function App() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-blue-900 to-blue-700">
+      <section className="py-20 bg-gradient-to-r gradient-primary">
         <div className="container mx-auto px-6 text-center">
           <h2 className="text-4xl font-bold text-white mb-6">Ready to Get Started?</h2>
           <p className="text-xl text-primary-100 mb-8">Contact our technical team for custom solutions and technical support</p>
@@ -356,7 +356,7 @@ export default function App() {
   // Products Catalog Page
   const ProductsPage = () => (
     <div className="min-h-screen bg-steel-900">
-      <div className="bg-gradient-to-r from-blue-900 to-slate-900 py-12">
+      <div className="bg-gradient-to-r gradient-hero py-12">
         <div className="container mx-auto px-6">
           <h1 className="text-4xl font-bold text-white mb-4">Product Catalog</h1>
           <p className="text-gray-300">Browse our comprehensive range of industrial rubber sealing solutions</p>
@@ -496,7 +496,7 @@ export default function App() {
 
     return (
       <div className="min-h-screen bg-steel-900">
-        <div className="bg-gradient-to-r from-blue-900 to-slate-900 py-8">
+        <div className="bg-gradient-to-r gradient-hero py-8">
           <div className="container mx-auto px-6">
             <Button variant="ghost" className="text-white mb-4" onClick={() => setCurrentView('products')}>
               ← Back to Products
@@ -684,7 +684,7 @@ export default function App() {
               </Tabs>
 
               {/* CTA */}
-              <Card className="mt-6 bg-gradient-to-r from-blue-900 to-blue-700 border-blue-600">
+              <Card className="mt-6 bg-gradient-to-r gradient-primary border-blue-600">
                 <CardContent className="p-6">
                   <h3 className="text-xl font-bold text-white mb-3">Request Technical Quote</h3>
                   <p className="text-primary-100 mb-4">Get a customized quote with technical specifications and delivery timeline</p>
@@ -703,7 +703,7 @@ export default function App() {
   // RFQ Page
   const RFQPage = () => (
     <div className="min-h-screen bg-steel-900">
-      <div className="bg-gradient-to-r from-blue-900 to-slate-900 py-12">
+      <div className="bg-gradient-to-r gradient-hero py-12">
         <div className="container mx-auto px-6">
           <h1 className="text-4xl font-bold text-white mb-4">Request for Quote</h1>
           <p className="text-gray-300">Provide technical specifications for accurate quotation</p>
@@ -918,7 +918,7 @@ export default function App() {
 
     return (
       <div className="min-h-screen bg-steel-900">
-        <div className="bg-gradient-to-r from-blue-900 to-slate-900 py-8">
+        <div className="bg-gradient-to-r gradient-hero py-8">
           <div className="container mx-auto px-6">
             <h1 className="text-3xl font-bold text-white mb-2">Admin Dashboard</h1>
             <p className="text-gray-300">Manage products and quotes</p>
