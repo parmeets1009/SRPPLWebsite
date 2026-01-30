@@ -497,6 +497,28 @@ export default function AIProductWizard({ onProductSaved }) {
 
                 <Card className="bg-slate-800 border-slate-700">
                   <CardHeader>
+                    <CardTitle className="text-white text-sm">Product Images</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    {generatedProduct.images && generatedProduct.images.length > 0 ? (
+                      <div className="grid grid-cols-3 gap-3">
+                        {generatedProduct.images.map((img, idx) => (
+                          <img
+                            key={idx}
+                            src={img}
+                            alt={`Product ${idx + 1}`}
+                            className="w-full h-32 object-cover rounded-lg border-2 border-slate-700"
+                          />
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="text-gray-400 text-sm">No images added</div>
+                    )}
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-slate-800 border-slate-700">
+                  <CardHeader>
                     <CardTitle className="text-white text-sm">Applications</CardTitle>
                   </CardHeader>
                   <CardContent>
