@@ -143,8 +143,9 @@ export default function AIProductWizard({ onProductSaved }) {
           category: '',
           industry: '',
           customNotes: '',
-          images: ['', '']
+          images: []
         });
+        setImagePreview([]);
         setGeneratedProduct(null);
         if (onProductSaved) onProductSaved();
       }
