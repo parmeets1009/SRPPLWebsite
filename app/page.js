@@ -666,7 +666,7 @@ export default function App() {
                         {selectedProduct.chemicalResistance?.map((chem, idx) => (
                           <div key={idx} className="flex items-center justify-between p-3 bg-gray-800 rounded-lg">
                             <span className="text-gray-300">{chem}</span>
-                            <Badge className="bg-green-600">Excellent</Badge>
+                            <Badge className="bg-primary-600">Excellent</Badge>
                           </div>
                         ))}
                       </div>
@@ -981,7 +981,7 @@ export default function App() {
                                   <CardTitle className="text-white text-lg">{quote.productName}</CardTitle>
                                   <CardDescription className="text-gray-400">{quote.company} - {quote.name}</CardDescription>
                                 </div>
-                                <Badge className={quote.status === 'pending' ? 'bg-yellow-600' : 'bg-green-600'}>
+                                <Badge className={quote.status === 'pending' ? 'bg-gray-500' : 'bg-primary-600'}>
                                   {quote.status}
                                 </Badge>
                               </div>
