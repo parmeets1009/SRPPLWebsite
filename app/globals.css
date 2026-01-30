@@ -76,28 +76,28 @@
 
   .dark {
     /* Dark Mode (Industrial Control Room Aesthetic) */
-    --background: 26 29 33;             /* steel-900 - Gunmetal */
-    --foreground: 255 255 255;          /* white */
-    --card: 44 49 56;                   /* steel-800 */
-    --card-foreground: 226 232 240;     /* steel-200 */
+    --background: 32 32 32;              /* Logo black #202020 */
+    --foreground: 255 255 255;           /* white */
+    --card: 44 49 56;                    /* steel-800 */
+    --card-foreground: 226 232 240;      /* steel-200 */
     --popover: 44 49 56;
     --popover-foreground: 226 232 240;
-    --primary: 76 175 80;               /* primary-500 - Neon bright on dark */
-    --primary-foreground: 15 23 42;     /* color-black */
-    --secondary: 61 68 80;              /* steel-700 */
+    --primary: 144 238 144;              /* primary-500 - Neon bright lime on dark */
+    --primary-foreground: 0 0 0;         /* Pure black */
+    --secondary: 61 68 80;               /* steel-700 */
     --secondary-foreground: 255 255 255;
-    --muted: 61 68 80;                  /* steel-700 */
-    --muted-foreground: 148 163 184;    /* steel-400 */
-    --accent: 20 184 166;               /* cyber-teal */
-    --accent-foreground: 255 255 255;
-    --destructive: 220 38 38;           /* heat-red */
+    --muted: 61 68 80;                   /* steel-700 */
+    --muted-foreground: 169 169 169;     /* steel-300 */
+    --accent: 100 200 80;                /* primary-600 - Bright lime */
+    --accent-foreground: 0 0 0;
+    --destructive: 220 38 38;            /* heat-red */
     --destructive-foreground: 255 255 255;
-    --border: 61 68 80;                 /* steel-700 */
+    --border: 61 68 80;                  /* steel-700 */
     --input: 61 68 80;
-    --ring: 76 175 80;                  /* primary-500 */
+    --ring: 144 238 144;                 /* primary-500 */
 
     /* Chart Colors (Dark Mode) */
-    --chart-1: 76 175 80;
+    --chart-1: 144 238 144;
     --chart-2: 20 184 166;
     --chart-3: 249 115 22;
     --chart-4: 239 68 68;
