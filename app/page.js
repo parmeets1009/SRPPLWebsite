@@ -193,7 +193,7 @@ export default function App() {
   const HomePage = () => (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative h-[600px] overflow-hidden gradient-hero">
+      <section className="relative h-[600px] overflow-hidden gradient-dark-green">
         <div className="relative container mx-auto px-6 h-full flex items-center">
           <div className="max-w-3xl text-white">
             <div className="flex items-center gap-2 mb-4">
@@ -356,7 +356,7 @@ export default function App() {
   // Products Catalog Page
   const ProductsPage = () => (
     <div className="min-h-screen bg-steel-900">
-      <div className="bg-gradient-to-r gradient-hero py-12">
+      <div className="bg-gradient-to-r gradient-dark-green py-12">
         <div className="container mx-auto px-6">
           <h1 className="text-4xl font-bold text-white mb-4">Product Catalog</h1>
           <p className="text-gray-300">Browse our comprehensive range of industrial rubber sealing solutions</p>
@@ -496,7 +496,7 @@ export default function App() {
 
     return (
       <div className="min-h-screen bg-steel-900">
-        <div className="bg-gradient-to-r gradient-hero py-8">
+        <div className="bg-gradient-to-r gradient-dark-green py-8">
           <div className="container mx-auto px-6">
             <Button variant="ghost" className="text-white mb-4" onClick={() => setCurrentView('products')}>
               ← Back to Products
@@ -703,7 +703,7 @@ export default function App() {
   // RFQ Page
   const RFQPage = () => (
     <div className="min-h-screen bg-steel-900">
-      <div className="bg-gradient-to-r gradient-hero py-12">
+      <div className="bg-gradient-to-r gradient-dark-green py-12">
         <div className="container mx-auto px-6">
           <h1 className="text-4xl font-bold text-white mb-4">Request for Quote</h1>
           <p className="text-gray-300">Provide technical specifications for accurate quotation</p>
@@ -918,7 +918,7 @@ export default function App() {
 
     return (
       <div className="min-h-screen bg-steel-900">
-        <div className="bg-gradient-to-r gradient-hero py-8">
+        <div className="bg-gradient-to-r gradient-dark-green py-8">
           <div className="container mx-auto px-6">
             <h1 className="text-3xl font-bold text-white mb-2">Admin Dashboard</h1>
             <p className="text-gray-300">Manage products and quotes</p>
