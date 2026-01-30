@@ -211,7 +211,7 @@ export default function App() {
               <Button size="lg" onClick={() => setCurrentView('products')} className="bg-primary-700 hover:bg-primary-600 glow-green-subtle">
                 <Package className="mr-2 h-5 w-5" /> Explore Products
               </Button>
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-steel-900">
+              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-gray-900">
                 <FileText className="mr-2 h-5 w-5" /> Download Catalog
               </Button>
             </div>
@@ -220,7 +220,7 @@ export default function App() {
       </section>
 
       {/* Trust Bar */}
-      <section className="bg-steel-800 py-6 border-y border-steel-700">
+      <section className="bg-gray-800 py-6 border-y border-gray-700">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div className="text-white">
@@ -244,7 +244,7 @@ export default function App() {
       </section>
 
       {/* Industry Solutions */}
-      <section className="py-20 bg-steel-900">
+      <section className="py-20 bg-gray-900">
         <div className="container mx-auto px-6">
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-white mb-4">Industry Solutions</h2>
@@ -271,7 +271,7 @@ export default function App() {
                 icon: <Shield className="w-8 h-8" />
               }
             ].map((industry, idx) => (
-              <Card key={idx} className="group overflow-hidden bg-steel-800 border-steel-700 hover:border-primary-700 transition-all cursor-pointer">
+              <Card key={idx} className="group overflow-hidden bg-gray-800 border-gray-700 hover:border-primary-700 transition-all cursor-pointer">
                 <div className="relative h-48 overflow-hidden">
                   <img src={industry.image} alt={industry.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent" />
@@ -295,7 +295,7 @@ export default function App() {
       </section>
 
       {/* Featured Products */}
-      <section className="py-20 bg-steel-800">
+      <section className="py-20 bg-gray-800">
         <div className="container mx-auto px-6">
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-white mb-4">Featured Products</h2>
@@ -303,8 +303,8 @@ export default function App() {
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {products.filter(p => p.featured).slice(0, 3).map((product) => (
-              <Card key={product._id} className="bg-steel-900 border-steel-700 hover:border-primary-700 transition-all cursor-pointer" onClick={() => openProductDetail(product)}>
-                <div className="relative h-56 overflow-hidden bg-steel-800">
+              <Card key={product._id} className="bg-gray-900 border-gray-700 hover:border-primary-700 transition-all cursor-pointer" onClick={() => openProductDetail(product)}>
+                <div className="relative h-56 overflow-hidden bg-gray-800">
                   <img src={product.images?.[0] || 'https://images.unsplash.com/photo-1591020330942-e9c3bce82096'} alt={product.name} className="w-full h-full object-cover" />
                   {product.featured && (
                     <Badge className="absolute top-4 right-4 bg-primary-700">Featured</Badge>
@@ -355,7 +355,7 @@ export default function App() {
 
   // Products Catalog Page
   const ProductsPage = () => (
-    <div className="min-h-screen bg-steel-900">
+    <div className="min-h-screen bg-gray-900">
       <div className="bg-gradient-to-r gradient-dark-green py-12">
         <div className="container mx-auto px-6">
           <h1 className="text-4xl font-bold text-white mb-4">Product Catalog</h1>
@@ -365,7 +365,7 @@ export default function App() {
 
       <div className="container mx-auto px-6 py-8">
         {/* Filters */}
-        <Card className="mb-8 bg-steel-800 border-steel-700">
+        <Card className="mb-8 bg-gray-800 border-gray-700">
           <CardHeader>
             <CardTitle className="text-white flex items-center">
               <Filter className="mr-2 h-5 w-5" /> Filter Products
@@ -379,13 +379,13 @@ export default function App() {
                   placeholder="Search products..." 
                   value={filters.search}
                   onChange={(e) => setFilters(prev => ({ ...prev, search: e.target.value }))}
-                  className="bg-steel-700 border-steel-600 text-white"
+                  className="bg-gray-700 border-gray-600 text-white"
                 />
               </div>
               <div>
                 <Label className="text-gray-400">Industry</Label>
                 <Select value={filters.industry || 'all'} onValueChange={(value) => setFilters(prev => ({ ...prev, industry: value === 'all' ? '' : value }))}>
-                  <SelectTrigger className="bg-steel-700 border-steel-600 text-white">
+                  <SelectTrigger className="bg-gray-700 border-gray-600 text-white">
                     <SelectValue placeholder="All Industries" />
                   </SelectTrigger>
                   <SelectContent>
@@ -399,7 +399,7 @@ export default function App() {
               <div>
                 <Label className="text-gray-400">Category</Label>
                 <Select value={filters.category || 'all'} onValueChange={(value) => setFilters(prev => ({ ...prev, category: value === 'all' ? '' : value }))}>
-                  <SelectTrigger className="bg-steel-700 border-steel-600 text-white">
+                  <SelectTrigger className="bg-gray-700 border-gray-600 text-white">
                     <SelectValue placeholder="All Categories" />
                   </SelectTrigger>
                   <SelectContent>
@@ -413,7 +413,7 @@ export default function App() {
               <div>
                 <Label className="text-gray-400">Material</Label>
                 <Select value={filters.material || 'all'} onValueChange={(value) => setFilters(prev => ({ ...prev, material: value === 'all' ? '' : value }))}>
-                  <SelectTrigger className="bg-steel-700 border-steel-600 text-white">
+                  <SelectTrigger className="bg-gray-700 border-gray-600 text-white">
                     <SelectValue placeholder="All Materials" />
                   </SelectTrigger>
                   <SelectContent>
@@ -449,8 +449,8 @@ export default function App() {
         ) : (
           <div className="grid md:grid-cols-3 gap-6">
             {filteredProducts.map((product) => (
-              <Card key={product._id} className="bg-steel-800 border-steel-700 hover:border-primary-700 transition-all cursor-pointer" onClick={() => openProductDetail(product)}>
-                <div className="relative h-56 overflow-hidden bg-steel-700">
+              <Card key={product._id} className="bg-gray-800 border-gray-700 hover:border-primary-700 transition-all cursor-pointer" onClick={() => openProductDetail(product)}>
+                <div className="relative h-56 overflow-hidden bg-gray-700">
                   <img src={product.images?.[0] || 'https://images.unsplash.com/photo-1591020330942-e9c3bce82096'} alt={product.name} className="w-full h-full object-cover" />
                 </div>
                 <CardHeader>
@@ -495,7 +495,7 @@ export default function App() {
     if (!selectedProduct) return null;
 
     return (
-      <div className="min-h-screen bg-steel-900">
+      <div className="min-h-screen bg-gray-900">
         <div className="bg-gradient-to-r gradient-dark-green py-8">
           <div className="container mx-auto px-6">
             <Button variant="ghost" className="text-white mb-4" onClick={() => setCurrentView('products')}>
@@ -515,9 +515,9 @@ export default function App() {
           <div className="grid md:grid-cols-2 gap-8">
             {/* Left: Images & Configurator */}
             <div>
-              <Card className="bg-steel-800 border-steel-700 mb-6">
+              <Card className="bg-gray-800 border-gray-700 mb-6">
                 <CardContent className="p-6">
-                  <div className="relative h-96 bg-steel-700 rounded-lg overflow-hidden mb-4">
+                  <div className="relative h-96 bg-gray-700 rounded-lg overflow-hidden mb-4">
                     <img 
                       src={selectedProduct.images?.[0] || 'https://images.unsplash.com/photo-1591020330942-e9c3bce82096'} 
                       alt={selectedProduct.name} 
@@ -526,7 +526,7 @@ export default function App() {
                   </div>
                   <div className="grid grid-cols-4 gap-2">
                     {selectedProduct.images?.map((img, idx) => (
-                      <div key={idx} className="h-20 bg-steel-700 rounded overflow-hidden cursor-pointer hover:ring-2 ring-blue-500">
+                      <div key={idx} className="h-20 bg-gray-700 rounded overflow-hidden cursor-pointer hover:ring-2 ring-blue-500">
                         <img src={img} alt={`View ${idx + 1}`} className="w-full h-full object-cover" />
                       </div>
                     ))}
@@ -535,7 +535,7 @@ export default function App() {
               </Card>
 
               {/* 2D Configurator */}
-              <Card className="bg-steel-800 border-steel-700">
+              <Card className="bg-gray-800 border-gray-700">
                 <CardHeader>
                   <CardTitle className="text-white">Product Configurator</CardTitle>
                   <CardDescription className="text-gray-400">Customize specifications for your application</CardDescription>
@@ -544,7 +544,7 @@ export default function App() {
                   <div>
                     <Label className="text-gray-400">Material Compound</Label>
                     <Select value={configurator.material} onValueChange={(value) => setConfigurator(prev => ({ ...prev, material: value }))}>
-                      <SelectTrigger className="bg-steel-700 border-steel-600 text-white">
+                      <SelectTrigger className="bg-gray-700 border-gray-600 text-white">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -558,7 +558,7 @@ export default function App() {
                   <div>
                     <Label className="text-gray-400">Size Configuration</Label>
                     <Select value={configurator.size} onValueChange={(value) => setConfigurator(prev => ({ ...prev, size: value }))}>
-                      <SelectTrigger className="bg-steel-700 border-steel-600 text-white">
+                      <SelectTrigger className="bg-gray-700 border-gray-600 text-white">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -570,7 +570,7 @@ export default function App() {
                   <div>
                     <Label className="text-gray-400">Hardness (Shore A)</Label>
                     <Select value={configurator.hardness} onValueChange={(value) => setConfigurator(prev => ({ ...prev, hardness: value }))}>
-                      <SelectTrigger className="bg-steel-700 border-steel-600 text-white">
+                      <SelectTrigger className="bg-gray-700 border-gray-600 text-white">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -591,37 +591,37 @@ export default function App() {
             {/* Right: Details */}
             <div>
               <Tabs defaultValue="specs" className="w-full">
-                <TabsList className="grid w-full grid-cols-3 bg-steel-800">
-                  <TabsTrigger value="specs" className="data-[state=active]:bg-steel-700">Specifications</TabsTrigger>
-                  <TabsTrigger value="applications" className="data-[state=active]:bg-steel-700">Applications</TabsTrigger>
-                  <TabsTrigger value="compatibility" className="data-[state=active]:bg-steel-700">Compatibility</TabsTrigger>
+                <TabsList className="grid w-full grid-cols-3 bg-gray-800">
+                  <TabsTrigger value="specs" className="data-[state=active]:bg-gray-700">Specifications</TabsTrigger>
+                  <TabsTrigger value="applications" className="data-[state=active]:bg-gray-700">Applications</TabsTrigger>
+                  <TabsTrigger value="compatibility" className="data-[state=active]:bg-gray-700">Compatibility</TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="specs">
-                  <Card className="bg-steel-800 border-steel-700">
+                  <Card className="bg-gray-800 border-gray-700">
                     <CardHeader>
                       <CardTitle className="text-white">Technical Specifications</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <p className="text-gray-300">{selectedProduct.longDescription}</p>
                       <div className="space-y-3 mt-6">
-                        <div className="flex justify-between py-2 border-b border-steel-700">
+                        <div className="flex justify-between py-2 border-b border-gray-700">
                           <span className="text-gray-400">Material:</span>
                           <span className="text-white font-medium">{selectedProduct.material}</span>
                         </div>
-                        <div className="flex justify-between py-2 border-b border-steel-700">
+                        <div className="flex justify-between py-2 border-b border-gray-700">
                           <span className="text-gray-400">Hardness:</span>
                           <span className="text-white font-medium">{selectedProduct.hardness}</span>
                         </div>
-                        <div className="flex justify-between py-2 border-b border-steel-700">
+                        <div className="flex justify-between py-2 border-b border-gray-700">
                           <span className="text-gray-400">Temperature Range:</span>
                           <span className="text-white font-medium">{selectedProduct.tempRange?.min}°C to {selectedProduct.tempRange?.max}°C</span>
                         </div>
-                        <div className="flex justify-between py-2 border-b border-steel-700">
+                        <div className="flex justify-between py-2 border-b border-gray-700">
                           <span className="text-gray-400">Pressure Rating:</span>
                           <span className="text-white font-medium">{selectedProduct.pressureRating?.value} {selectedProduct.pressureRating?.unit}</span>
                         </div>
-                        <div className="flex justify-between py-2 border-b border-steel-700">
+                        <div className="flex justify-between py-2 border-b border-gray-700">
                           <span className="text-gray-400">Dimensions:</span>
                           <span className="text-white font-medium">{selectedProduct.dimensions}</span>
                         </div>
@@ -631,14 +631,14 @@ export default function App() {
                 </TabsContent>
 
                 <TabsContent value="applications">
-                  <Card className="bg-steel-800 border-steel-700">
+                  <Card className="bg-gray-800 border-gray-700">
                     <CardHeader>
                       <CardTitle className="text-white">Applications</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="space-y-3">
                         {selectedProduct.applications?.map((app, idx) => (
-                          <div key={idx} className="flex items-start gap-3 p-3 bg-steel-700 rounded-lg">
+                          <div key={idx} className="flex items-start gap-3 p-3 bg-gray-700 rounded-lg">
                             <CheckCircle2 className="w-5 h-5 text-primary-700 mt-0.5" />
                             <span className="text-gray-300">{app}</span>
                           </div>
@@ -657,14 +657,14 @@ export default function App() {
                 </TabsContent>
 
                 <TabsContent value="compatibility">
-                  <Card className="bg-steel-800 border-steel-700">
+                  <Card className="bg-gray-800 border-gray-700">
                     <CardHeader>
                       <CardTitle className="text-white">Chemical Resistance</CardTitle>
                     </CardHeader>
                     <CardContent>
                       <div className="space-y-3">
                         {selectedProduct.chemicalResistance?.map((chem, idx) => (
-                          <div key={idx} className="flex items-center justify-between p-3 bg-steel-700 rounded-lg">
+                          <div key={idx} className="flex items-center justify-between p-3 bg-gray-700 rounded-lg">
                             <span className="text-gray-300">{chem}</span>
                             <Badge className="bg-green-600">Excellent</Badge>
                           </div>
@@ -702,7 +702,7 @@ export default function App() {
 
   // RFQ Page
   const RFQPage = () => (
-    <div className="min-h-screen bg-steel-900">
+    <div className="min-h-screen bg-gray-900">
       <div className="bg-gradient-to-r gradient-dark-green py-12">
         <div className="container mx-auto px-6">
           <h1 className="text-4xl font-bold text-white mb-4">Request for Quote</h1>
@@ -711,7 +711,7 @@ export default function App() {
       </div>
 
       <div className="container mx-auto px-6 py-8 max-w-4xl">
-        <Card className="bg-steel-800 border-steel-700">
+        <Card className="bg-gray-800 border-gray-700">
           <CardContent className="p-6">
             <form onSubmit={handleRFQSubmit} className="space-y-6">
               {/* Step 1: Product & Company */}
@@ -723,7 +723,7 @@ export default function App() {
                     <Input 
                       value={rfqForm.productName}
                       onChange={(e) => setRfqForm(prev => ({ ...prev, productName: e.target.value }))}
-                      className="bg-steel-700 border-steel-600 text-white"
+                      className="bg-gray-700 border-gray-600 text-white"
                       placeholder="e.g., HPHT Packer Element or describe your requirement"
                       required
                     />
@@ -734,7 +734,7 @@ export default function App() {
                       <Input 
                         value={rfqForm.company}
                         onChange={(e) => setRfqForm(prev => ({ ...prev, company: e.target.value }))}
-                        className="bg-steel-700 border-steel-600 text-white"
+                        className="bg-gray-700 border-gray-600 text-white"
                         required
                       />
                     </div>
@@ -743,7 +743,7 @@ export default function App() {
                       <Input 
                         value={rfqForm.name}
                         onChange={(e) => setRfqForm(prev => ({ ...prev, name: e.target.value }))}
-                        className="bg-steel-700 border-steel-600 text-white"
+                        className="bg-gray-700 border-gray-600 text-white"
                         required
                       />
                     </div>
@@ -755,7 +755,7 @@ export default function App() {
                         type="email"
                         value={rfqForm.email}
                         onChange={(e) => setRfqForm(prev => ({ ...prev, email: e.target.value }))}
-                        className="bg-steel-700 border-steel-600 text-white"
+                        className="bg-gray-700 border-gray-600 text-white"
                         required
                       />
                     </div>
@@ -764,7 +764,7 @@ export default function App() {
                       <Input 
                         value={rfqForm.phone}
                         onChange={(e) => setRfqForm(prev => ({ ...prev, phone: e.target.value }))}
-                        className="bg-steel-700 border-steel-600 text-white"
+                        className="bg-gray-700 border-gray-600 text-white"
                         required
                       />
                     </div>
@@ -773,14 +773,14 @@ export default function App() {
               </div>
 
               {/* Step 2: Operating Conditions */}
-              <div className="pt-6 border-t border-steel-700">
+              <div className="pt-6 border-t border-gray-700">
                 <h3 className="text-xl font-semibold text-white mb-4">2. Operating Conditions</h3>
                 <div className="space-y-4">
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
                       <Label className="text-gray-400">Industry</Label>
                       <Select value={rfqForm.industry} onValueChange={(value) => setRfqForm(prev => ({ ...prev, industry: value }))}>
-                        <SelectTrigger className="bg-steel-700 border-steel-600 text-white">
+                        <SelectTrigger className="bg-gray-700 border-gray-600 text-white">
                           <SelectValue placeholder="Select industry" />
                         </SelectTrigger>
                         <SelectContent>
@@ -797,7 +797,7 @@ export default function App() {
                       <Input 
                         value={rfqForm.application}
                         onChange={(e) => setRfqForm(prev => ({ ...prev, application: e.target.value }))}
-                        className="bg-steel-700 border-steel-600 text-white"
+                        className="bg-gray-700 border-gray-600 text-white"
                         placeholder="e.g., Downhole completion, Hydraulic cylinder"
                       />
                     </div>
@@ -807,7 +807,7 @@ export default function App() {
                     <Input 
                       value={rfqForm.mediaType}
                       onChange={(e) => setRfqForm(prev => ({ ...prev, mediaType: e.target.value }))}
-                      className="bg-steel-700 border-steel-600 text-white"
+                      className="bg-gray-700 border-gray-600 text-white"
                       placeholder="e.g., Crude oil, H2S service, Natural gas, Hydraulic fluid"
                     />
                   </div>
@@ -819,14 +819,14 @@ export default function App() {
                           type="number"
                           value={rfqForm.temperature.min}
                           onChange={(e) => setRfqForm(prev => ({ ...prev, temperature: { ...prev.temperature, min: e.target.value } }))}
-                          className="bg-steel-700 border-steel-600 text-white"
+                          className="bg-gray-700 border-gray-600 text-white"
                           placeholder="Min"
                         />
                         <Input 
                           type="number"
                           value={rfqForm.temperature.max}
                           onChange={(e) => setRfqForm(prev => ({ ...prev, temperature: { ...prev.temperature, max: e.target.value } }))}
-                          className="bg-steel-700 border-steel-600 text-white"
+                          className="bg-gray-700 border-gray-600 text-white"
                           placeholder="Max"
                         />
                       </div>
@@ -837,7 +837,7 @@ export default function App() {
                         type="number"
                         value={rfqForm.pressure}
                         onChange={(e) => setRfqForm(prev => ({ ...prev, pressure: e.target.value }))}
-                        className="bg-steel-700 border-steel-600 text-white"
+                        className="bg-gray-700 border-gray-600 text-white"
                         placeholder="e.g., 10000"
                       />
                     </div>
@@ -846,7 +846,7 @@ export default function App() {
               </div>
 
               {/* Step 3: Quantity & Timeline */}
-              <div className="pt-6 border-t border-steel-700">
+              <div className="pt-6 border-t border-gray-700">
                 <h3 className="text-xl font-semibold text-white mb-4">3. Quantity & Timeline</h3>
                 <div className="space-y-4">
                   <div className="grid md:grid-cols-2 gap-4">
@@ -855,7 +855,7 @@ export default function App() {
                       <Input 
                         value={rfqForm.quantity}
                         onChange={(e) => setRfqForm(prev => ({ ...prev, quantity: e.target.value }))}
-                        className="bg-steel-700 border-steel-600 text-white"
+                        className="bg-gray-700 border-gray-600 text-white"
                         placeholder="e.g., 100 units (prototype) or 10,000 units (production)"
                         required
                       />
@@ -866,7 +866,7 @@ export default function App() {
                         type="date"
                         value={rfqForm.deliveryDate}
                         onChange={(e) => setRfqForm(prev => ({ ...prev, deliveryDate: e.target.value }))}
-                        className="bg-steel-700 border-steel-600 text-white"
+                        className="bg-gray-700 border-gray-600 text-white"
                       />
                     </div>
                   </div>
@@ -875,7 +875,7 @@ export default function App() {
                     <Textarea 
                       value={rfqForm.additionalNotes}
                       onChange={(e) => setRfqForm(prev => ({ ...prev, additionalNotes: e.target.value }))}
-                      className="bg-steel-700 border-steel-600 text-white min-h-32"
+                      className="bg-gray-700 border-gray-600 text-white min-h-32"
                       placeholder="Any specific requirements, drawings, certifications needed, etc."
                     />
                   </div>
@@ -917,7 +917,7 @@ export default function App() {
     // Material and category loading removed - now handled by AIProductWizard component
 
     return (
-      <div className="min-h-screen bg-steel-900">
+      <div className="min-h-screen bg-gray-900">
         <div className="bg-gradient-to-r gradient-dark-green py-8">
           <div className="container mx-auto px-6">
             <h1 className="text-3xl font-bold text-white mb-2">Admin Dashboard</h1>
@@ -928,7 +928,7 @@ export default function App() {
         <div className="container mx-auto px-6 py-8">
           {/* Stats */}
           <div className="grid md:grid-cols-3 gap-6 mb-8">
-            <Card className="bg-steel-800 border-steel-700">
+            <Card className="bg-gray-800 border-gray-700">
               <CardHeader>
                 <CardTitle className="text-gray-400 text-sm">Total Products</CardTitle>
               </CardHeader>
@@ -936,7 +936,7 @@ export default function App() {
                 <div className="text-3xl font-bold text-white">{stats.totalProducts}</div>
               </CardContent>
             </Card>
-            <Card className="bg-steel-800 border-steel-700">
+            <Card className="bg-gray-800 border-gray-700">
               <CardHeader>
                 <CardTitle className="text-gray-400 text-sm">Total Quotes</CardTitle>
               </CardHeader>
@@ -944,7 +944,7 @@ export default function App() {
                 <div className="text-3xl font-bold text-white">{stats.totalQuotes}</div>
               </CardContent>
             </Card>
-            <Card className="bg-steel-800 border-steel-700">
+            <Card className="bg-gray-800 border-gray-700">
               <CardHeader>
                 <CardTitle className="text-gray-400 text-sm">Pending Quotes</CardTitle>
               </CardHeader>
@@ -956,14 +956,14 @@ export default function App() {
 
           {/* Tabs */}
           <Tabs value={adminActiveTab} onValueChange={setAdminActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-3 bg-steel-800">
-              <TabsTrigger value="quotes" className="data-[state=active]:bg-steel-700">Quote Requests</TabsTrigger>
-              <TabsTrigger value="ai-wizard" className="data-[state=active]:bg-steel-700">🤖 AI Product Creator</TabsTrigger>
-              <TabsTrigger value="products" className="data-[state=active]:bg-steel-700">Products</TabsTrigger>
+            <TabsList className="grid w-full grid-cols-3 bg-gray-800">
+              <TabsTrigger value="quotes" className="data-[state=active]:bg-gray-700">Quote Requests</TabsTrigger>
+              <TabsTrigger value="ai-wizard" className="data-[state=active]:bg-gray-700">🤖 AI Product Creator</TabsTrigger>
+              <TabsTrigger value="products" className="data-[state=active]:bg-gray-700">Products</TabsTrigger>
             </TabsList>
 
             <TabsContent value="quotes">
-              <Card className="bg-steel-800 border-steel-700">
+              <Card className="bg-gray-800 border-gray-700">
                 <CardHeader>
                   <CardTitle className="text-white">Recent Quote Requests</CardTitle>
                 </CardHeader>
@@ -974,7 +974,7 @@ export default function App() {
                         <div className="text-center py-20 text-gray-400">No quote requests yet</div>
                       ) : (
                         quotes.map((quote) => (
-                          <Card key={quote._id} className="bg-steel-700 border-steel-600">
+                          <Card key={quote._id} className="bg-gray-700 border-gray-600">
                             <CardHeader>
                               <div className="flex justify-between items-start">
                                 <div>
@@ -1018,7 +1018,7 @@ export default function App() {
                                 )}
                               </div>
                               {quote.additionalNotes && (
-                                <div className="mt-4 p-3 bg-steel-800 rounded">
+                                <div className="mt-4 p-3 bg-gray-800 rounded">
                                   <div className="text-gray-400 text-sm mb-1">Notes:</div>
                                   <div className="text-white text-sm">{quote.additionalNotes}</div>
                                 </div>
@@ -1041,7 +1041,7 @@ export default function App() {
             </TabsContent>
 
             <TabsContent value="products">
-              <Card className="bg-steel-800 border-steel-700">
+              <Card className="bg-gray-800 border-gray-700">
                 <CardHeader>
                   <CardTitle className="text-white">Product Management</CardTitle>
                   <CardDescription className="text-gray-400">Manage product catalog</CardDescription>
@@ -1063,7 +1063,7 @@ export default function App() {
 
   // Navigation
   const Navigation = () => (
-    <nav className="bg-steel-900 border-b border-steel-700 sticky top-0 z-50">
+    <nav className="bg-gray-900 border-b border-gray-700 sticky top-0 z-50">
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-8">
@@ -1105,7 +1105,7 @@ export default function App() {
       {currentView === 'admin' && <AdminPage />}
 
       {/* Footer */}
-      <footer className="bg-steel-900 border-t border-steel-700 py-12">
+      <footer className="bg-gray-900 border-t border-gray-700 py-12">
         <div className="container mx-auto px-6">
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
@@ -1149,7 +1149,7 @@ export default function App() {
               </div>
             </div>
           </div>
-          <div className="pt-8 border-t border-steel-700 text-center text-gray-400 text-sm">
+          <div className="pt-8 border-t border-gray-700 text-center text-gray-400 text-sm">
             © 2024 Satindarpal Rubber Products. All rights reserved.
           </div>
         </div>
