@@ -197,18 +197,18 @@ export default function App() {
         <div className="relative container mx-auto px-6 h-full flex items-center">
           <div className="max-w-3xl text-white">
             <div className="flex items-center gap-2 mb-4">
-              <Shield className="w-8 h-8 text-primary-400" />
-              <Badge variant="outline" className="text-primary-400 border-primary-400">ISO 9001:2015 Certified</Badge>
+              <Shield className="w-8 h-8 text-primary-600" />
+              <Badge variant="outline" className="text-primary-600 border-primary-400">ISO 9001:2015 Certified</Badge>
             </div>
             <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-              Critical Sealing Solutions for <span className="text-primary-400">Extreme Environments</span>
+              Critical Sealing Solutions for <span className="text-primary-600">Extreme Environments</span>
             </h1>
             <p className="text-xl mb-8 text-primary-100">
               Engineered polymer components for Oil & Gas, Petrochemical, and Automotive applications. 
               15 years of zero-failure reliability.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Button size="lg" onClick={() => setCurrentView('products')} className="bg-primary-500 hover:bg-primary-400 glow-lime">
+              <Button size="lg" onClick={() => setCurrentView('products')} className="bg-primary-700 hover:bg-primary-600 glow-green-subtle">
                 <Package className="mr-2 h-5 w-5" /> Explore Products
               </Button>
               <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-steel-900">
@@ -224,19 +224,19 @@ export default function App() {
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div className="text-white">
-              <div className="text-3xl font-bold text-primary-500">15+</div>
+              <div className="text-3xl font-bold text-primary-700">15+</div>
               <div className="text-sm text-gray-400">Years Experience</div>
             </div>
             <div className="text-white">
-              <div className="text-3xl font-bold text-primary-500">500+</div>
+              <div className="text-3xl font-bold text-primary-700">500+</div>
               <div className="text-sm text-gray-400">Product SKUs</div>
             </div>
             <div className="text-white">
-              <div className="text-3xl font-bold text-primary-500">₹16.9Cr</div>
+              <div className="text-3xl font-bold text-primary-700">₹16.9Cr</div>
               <div className="text-sm text-gray-400">Annual Revenue</div>
             </div>
             <div className="text-white">
-              <div className="text-3xl font-bold text-primary-500">Global</div>
+              <div className="text-3xl font-bold text-primary-700">Global</div>
               <div className="text-sm text-gray-400">Export Capability</div>
             </div>
           </div>
@@ -271,11 +271,11 @@ export default function App() {
                 icon: <Shield className="w-8 h-8" />
               }
             ].map((industry, idx) => (
-              <Card key={idx} className="group overflow-hidden bg-steel-800 border-steel-700 hover:border-primary-500 transition-all cursor-pointer">
+              <Card key={idx} className="group overflow-hidden bg-steel-800 border-steel-700 hover:border-primary-700 transition-all cursor-pointer">
                 <div className="relative h-48 overflow-hidden">
                   <img src={industry.image} alt={industry.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent" />
-                  <div className="absolute bottom-4 left-4 text-primary-500">
+                  <div className="absolute bottom-4 left-4 text-primary-700">
                     {industry.icon}
                   </div>
                 </div>
@@ -284,7 +284,7 @@ export default function App() {
                   <CardDescription className="text-gray-400">{industry.description}</CardDescription>
                 </CardHeader>
                 <CardFooter>
-                  <Button variant="ghost" className="text-primary-500 hover:text-primary-400" onClick={() => setCurrentView('products')}>
+                  <Button variant="ghost" className="text-primary-700 hover:text-primary-600" onClick={() => setCurrentView('products')}>
                     Explore Solutions <ChevronRight className="ml-2 h-4 w-4" />
                   </Button>
                 </CardFooter>
@@ -303,11 +303,11 @@ export default function App() {
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {products.filter(p => p.featured).slice(0, 3).map((product) => (
-              <Card key={product._id} className="bg-steel-900 border-steel-700 hover:border-primary-500 transition-all cursor-pointer" onClick={() => openProductDetail(product)}>
+              <Card key={product._id} className="bg-steel-900 border-steel-700 hover:border-primary-700 transition-all cursor-pointer" onClick={() => openProductDetail(product)}>
                 <div className="relative h-56 overflow-hidden bg-steel-800">
                   <img src={product.images?.[0] || 'https://images.unsplash.com/photo-1591020330942-e9c3bce82096'} alt={product.name} className="w-full h-full object-cover" />
                   {product.featured && (
-                    <Badge className="absolute top-4 right-4 bg-primary-500">Featured</Badge>
+                    <Badge className="absolute top-4 right-4 bg-primary-700">Featured</Badge>
                   )}
                 </div>
                 <CardHeader>
@@ -317,7 +317,7 @@ export default function App() {
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-wrap gap-2 mb-4">
-                    <Badge variant="outline" className="text-primary-500 border-primary-500">{product.material}</Badge>
+                    <Badge variant="outline" className="text-primary-700 border-primary-700">{product.material}</Badge>
                     <Badge variant="outline" className="text-gray-400">{product.pressureRating?.value} {product.pressureRating?.unit}</Badge>
                   </div>
                 </CardContent>
@@ -325,7 +325,7 @@ export default function App() {
                   <Button variant="outline" className="flex-1" onClick={(e) => { e.stopPropagation(); openProductDetail(product); }}>
                     View Details
                   </Button>
-                  <Button className="flex-1 bg-primary-500 hover:bg-primary-400" onClick={(e) => { e.stopPropagation(); openRFQ(product); }}>
+                  <Button className="flex-1 bg-primary-700 hover:bg-primary-600" onClick={(e) => { e.stopPropagation(); openRFQ(product); }}>
                     Request Quote
                   </Button>
                 </CardFooter>
@@ -428,7 +428,7 @@ export default function App() {
             {(filters.industry || filters.category || filters.material || filters.search) && (
               <Button 
                 variant="ghost" 
-                className="mt-4 text-primary-500"
+                className="mt-4 text-primary-700"
                 onClick={() => setFilters({ industry: '', category: '', material: '', search: '' })}
               >
                 Clear Filters
@@ -449,7 +449,7 @@ export default function App() {
         ) : (
           <div className="grid md:grid-cols-3 gap-6">
             {filteredProducts.map((product) => (
-              <Card key={product._id} className="bg-steel-800 border-steel-700 hover:border-primary-500 transition-all cursor-pointer" onClick={() => openProductDetail(product)}>
+              <Card key={product._id} className="bg-steel-800 border-steel-700 hover:border-primary-700 transition-all cursor-pointer" onClick={() => openProductDetail(product)}>
                 <div className="relative h-56 overflow-hidden bg-steel-700">
                   <img src={product.images?.[0] || 'https://images.unsplash.com/photo-1591020330942-e9c3bce82096'} alt={product.name} className="w-full h-full object-cover" />
                 </div>
@@ -462,7 +462,7 @@ export default function App() {
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between text-gray-400">
                       <span>Material:</span>
-                      <span className="text-primary-500">{product.material}</span>
+                      <span className="text-primary-700">{product.material}</span>
                     </div>
                     <div className="flex justify-between text-gray-400">
                       <span>Temperature:</span>
@@ -478,7 +478,7 @@ export default function App() {
                   <Button variant="outline" className="flex-1" onClick={(e) => { e.stopPropagation(); openProductDetail(product); }}>
                     Details
                   </Button>
-                  <Button className="flex-1 bg-primary-500 hover:bg-primary-400" onClick={(e) => { e.stopPropagation(); openRFQ(product); }}>
+                  <Button className="flex-1 bg-primary-700 hover:bg-primary-600" onClick={(e) => { e.stopPropagation(); openRFQ(product); }}>
                     Quote
                   </Button>
                 </CardFooter>
@@ -505,7 +505,7 @@ export default function App() {
             <h1 className="text-4xl font-bold text-white mb-4">{selectedProduct.name}</h1>
             <div className="flex flex-wrap gap-2">
               {selectedProduct.compliance?.map((comp) => (
-                <Badge key={comp} className="bg-primary-500">{comp}</Badge>
+                <Badge key={comp} className="bg-primary-700">{comp}</Badge>
               ))}
             </div>
           </div>
@@ -581,7 +581,7 @@ export default function App() {
                       </SelectContent>
                     </Select>
                   </div>
-                  <Button className="w-full bg-primary-500 hover:bg-primary-400" onClick={() => openRFQ(selectedProduct)}>
+                  <Button className="w-full bg-primary-700 hover:bg-primary-600" onClick={() => openRFQ(selectedProduct)}>
                     Request Quote with Configuration
                   </Button>
                 </CardContent>
@@ -639,7 +639,7 @@ export default function App() {
                       <div className="space-y-3">
                         {selectedProduct.applications?.map((app, idx) => (
                           <div key={idx} className="flex items-start gap-3 p-3 bg-steel-700 rounded-lg">
-                            <CheckCircle2 className="w-5 h-5 text-primary-500 mt-0.5" />
+                            <CheckCircle2 className="w-5 h-5 text-primary-700 mt-0.5" />
                             <span className="text-gray-300">{app}</span>
                           </div>
                         ))}
@@ -648,7 +648,7 @@ export default function App() {
                         <h4 className="text-white font-semibold mb-3">Industries</h4>
                         <div className="flex flex-wrap gap-2">
                           {selectedProduct.industry?.map((ind, idx) => (
-                            <Badge key={idx} variant="outline" className="text-primary-500 border-primary-500">{ind}</Badge>
+                            <Badge key={idx} variant="outline" className="text-primary-700 border-primary-700">{ind}</Badge>
                           ))}
                         </div>
                       </div>
@@ -674,7 +674,7 @@ export default function App() {
                         <h4 className="text-white font-semibold mb-3">Compliance Standards</h4>
                         <div className="flex flex-wrap gap-2">
                           {selectedProduct.compliance?.map((comp, idx) => (
-                            <Badge key={idx} className="bg-primary-500">{comp}</Badge>
+                            <Badge key={idx} className="bg-primary-700">{comp}</Badge>
                           ))}
                         </div>
                       </div>
@@ -886,7 +886,7 @@ export default function App() {
                 <Button type="button" variant="outline" onClick={() => setCurrentView('home')} className="flex-1">
                   Cancel
                 </Button>
-                <Button type="submit" className="flex-1 bg-primary-500 hover:bg-primary-400">
+                <Button type="submit" className="flex-1 bg-primary-700 hover:bg-primary-600">
                   Submit Quote Request
                 </Button>
               </div>
@@ -949,7 +949,7 @@ export default function App() {
                 <CardTitle className="text-gray-400 text-sm">Pending Quotes</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold text-primary-500">{stats.pendingQuotes}</div>
+                <div className="text-3xl font-bold text-primary-700">{stats.pendingQuotes}</div>
               </CardContent>
             </Card>
           </div>
@@ -1067,26 +1067,26 @@ export default function App() {
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-8">
-            <button onClick={() => setCurrentView('home')} className="text-white font-bold text-xl hover:text-primary-500 transition-colors">
+            <button onClick={() => setCurrentView('home')} className="text-white font-bold text-xl hover:text-primary-700 transition-colors">
               SATINDARPAL RUBBER
             </button>
             <div className="hidden md:flex gap-6">
-              <button onClick={() => setCurrentView('home')} className={`text-sm ${currentView === 'home' ? 'text-primary-500' : 'text-gray-400 hover:text-white'}`}>
+              <button onClick={() => setCurrentView('home')} className={`text-sm ${currentView === 'home' ? 'text-primary-700' : 'text-gray-400 hover:text-white'}`}>
                 Home
               </button>
-              <button onClick={() => setCurrentView('products')} className={`text-sm ${currentView === 'products' ? 'text-primary-500' : 'text-gray-400 hover:text-white'}`}>
+              <button onClick={() => setCurrentView('products')} className={`text-sm ${currentView === 'products' ? 'text-primary-700' : 'text-gray-400 hover:text-white'}`}>
                 Products
               </button>
-              <button onClick={() => setCurrentView('rfq')} className={`text-sm ${currentView === 'rfq' ? 'text-primary-500' : 'text-gray-400 hover:text-white'}`}>
+              <button onClick={() => setCurrentView('rfq')} className={`text-sm ${currentView === 'rfq' ? 'text-primary-700' : 'text-gray-400 hover:text-white'}`}>
                 Request Quote
               </button>
-              <button onClick={() => setCurrentView('admin')} className={`text-sm ${currentView === 'admin' ? 'text-primary-500' : 'text-gray-400 hover:text-white'}`}>
+              <button onClick={() => setCurrentView('admin')} className={`text-sm ${currentView === 'admin' ? 'text-primary-700' : 'text-gray-400 hover:text-white'}`}>
                 Admin
               </button>
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <Badge variant="outline" className="text-primary-500 border-primary-500">
+            <Badge variant="outline" className="text-primary-700 border-primary-700">
               <Award className="w-4 h-4 mr-1" /> ISO 9001:2015
             </Badge>
           </div>
@@ -1115,8 +1115,8 @@ export default function App() {
             <div>
               <h4 className="text-white font-semibold mb-4">Quick Links</h4>
               <div className="space-y-2">
-                <button onClick={() => setCurrentView('products')} className="block text-gray-400 hover:text-primary-500 text-sm">Products</button>
-                <button onClick={() => setCurrentView('rfq')} className="block text-gray-400 hover:text-primary-500 text-sm">Request Quote</button>
+                <button onClick={() => setCurrentView('products')} className="block text-gray-400 hover:text-primary-700 text-sm">Products</button>
+                <button onClick={() => setCurrentView('rfq')} className="block text-gray-400 hover:text-primary-700 text-sm">Request Quote</button>
               </div>
             </div>
             <div>
@@ -1132,18 +1132,18 @@ export default function App() {
               <h4 className="text-white font-semibold mb-4">Contact</h4>
               <div className="space-y-3 text-sm text-gray-400">
                 <div className="flex items-start gap-2">
-                  <Phone className="w-4 h-4 mt-1 text-primary-500" />
+                  <Phone className="w-4 h-4 mt-1 text-primary-700" />
                   <div>
                     <div>+91-9825-093-591</div>
                     <div>+91-9825-098-591</div>
                   </div>
                 </div>
                 <div className="flex items-start gap-2">
-                  <Mail className="w-4 h-4 mt-1 text-primary-500" />
+                  <Mail className="w-4 h-4 mt-1 text-primary-700" />
                   <div>info@satindarpal.com</div>
                 </div>
                 <div className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 mt-1 text-primary-500" />
+                  <MapPin className="w-4 h-4 mt-1 text-primary-700" />
                   <div>Gujarat, India</div>
                 </div>
               </div>
