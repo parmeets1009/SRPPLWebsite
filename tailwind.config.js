@@ -54,12 +54,6 @@ module.exports = {
                                 100: 'rgb(243 244 246)',
                                 50: 'rgb(249 250 251)'
                         },
-                        status: {
-                                success: 'rgb(var(--status-success))',
-                                warning: 'rgb(var(--status-warning))',
-                                error: 'rgb(var(--status-error))',
-                                info: 'rgb(var(--status-info))'
-                        },
                         destructive: {
                                 DEFAULT: 'hsl(var(--destructive))',
                                 foreground: 'hsl(var(--destructive-foreground))'
