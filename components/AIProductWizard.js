@@ -104,7 +104,10 @@ export default function AIProductWizard({ onProductSaved }) {
           category: formData.category,
           industry: formData.industry || 'Oil & Gas',
           customNotes: formData.customNotes,
-          images: formData.images.filter(img => img.trim() !== '')
+          images: formData.images.length > 0 ? formData.images : [
+            'https://images.unsplash.com/photo-1591020330942-e9c3bce82096',
+            'https://images.pexels.com/photos/3283430/pexels-photo-3283430.jpeg'
+          ]
         })
       });
       const data = await res.json();
