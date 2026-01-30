@@ -51,6 +51,42 @@ export default function AIProductWizard({ onProductSaved }) {
     loadMaterialProperties(value);
   }, [loadMaterialProperties]);
 
+  const handleImageUpload = useCallback((e) => {
+    const files = Array.from(e.target.files);
+    if (files.length === 0) return;
+
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const base64String = reader.result;
+        setFormData(prev => ({
+          ...prev,
+          images: [...prev.images, base64String]
+        }));
+        setImagePreview(prev => [...prev, base64String]);
+      };
+      reader.readAsDataURL(file);
+    });
+  }, []);
+
+  const handleImageUrlAdd = useCallback((url) => {
+    if (url.trim()) {
+      setFormData(prev => ({
+        ...prev,
+        images: [...prev.images, url.trim()]
+      }));
+      setImagePreview(prev => [...prev, url.trim()]);
+    }
+  }, []);
+
+  const removeImage = useCallback((index) => {
+    setFormData(prev => ({
+      ...prev,
+      images: prev.images.filter((_, i) => i !== index)
+    }));
+    setImagePreview(prev => prev.filter((_, i) => i !== index));
+  }, []);
+
   const generateProductWithAI = async () => {
     if (!formData.productName || !formData.material || !formData.category) {
       alert('Please fill in Product Name, Material, and Category');
